@@ -67,17 +67,38 @@ function renderHeader(site) {
   });
 }
 
+// 푸터 아이콘 (색은 style.css 의 .ft-… 에서)
+const SOCIAL_ICONS = {
+  youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5.2" width="19.2" height="13.6" rx="4.2" fill="currentColor"/><path d="M10 9.1v5.8l5.1-2.9z" fill="#fff"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.1" cy="6.9" r="1.25" fill="currentColor"/></svg>',
+  instagram2: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 17.2s-4.6-2.9-4.6-6.1c0-1.6 1.2-2.7 2.5-2.7.9 0 1.7.5 2.1 1.2.4-.7 1.2-1.2 2.1-1.2 1.3 0 2.5 1.1 2.5 2.7 0 3.2-4.6 6.1-4.6 6.1z" fill="currentColor"/></svg>',
+  blog: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="currentColor"/><path d="M8.6 7.4v9.2h3.1c2.2 0 3.6-1 3.6-2.7 0-1.1-.7-1.9-1.7-2.2.8-.4 1.3-1.1 1.3-2 0-1.5-1.2-2.3-3-2.3zm2 1.7h.9c.8 0 1.2.3 1.2.9s-.4 1-1.2 1h-.9zm0 3.4h1.1c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-1.1z" fill="#fff" fill-rule="evenodd"/></svg>',
+};
+
 function renderFooter(site) {
   const footer = document.getElementById("site-footer");
   if (!footer) return;
-  const social = (site.social || []).map((s) => `<li><a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("");
+  const icons = (site.social || []).map((l) => `
+      <a class="ft-ico ft-${esc(l.key)}" href="${esc(l.href)}" target="_blank" rel="noopener" aria-label="${esc(l.label || l.name)} (새 창)" title="${esc(l.label || l.name)}">
+        <span class="ft-disc">${SOCIAL_ICONS[l.key] || ""}</span><span class="ft-cap">${esc(l.name)}</span>
+      </a>`).join("");
+  const church = site.churchLink
+    ? `<a class="ft-ico ft-church" href="${esc(site.churchLink.href)}" target="_blank" rel="noopener" aria-label="${esc(site.churchLink.name)} (새 창)" title="${esc(site.churchLink.name)}"><span class="ft-disc"><img src="/images/church-logo.png" alt="" width="30" height="20"></span><span class="ft-cap">교회</span></a>`
+    : "";
+  const maps = (site.mapLinks || []).map((m) => `<a href="${esc(m.href)}" target="_blank" rel="noopener">${esc(m.name)}</a>`).join("");
   footer.className = "site-footer";
   footer.innerHTML = `
-    <div class="container">
-      <div><strong>${esc(site.fullName)}</strong><br>${esc(site.tagline)}</div>
-      <ul class="footer-links">${social}<li><a href="${esc(site.churchLink.href)}" target="_blank" rel="noopener">${esc(site.churchLink.name)}</a></li></ul>
-      <div>주소: ${esc(site.address)}</div>
-      <div><a href="/admin">간사님 공간</a></div>
+    <div class="container ft">
+      <div class="ft-main">
+        <div class="ft-brand"><img class="ft-mark" src="/favicon.svg" alt="" width="34" height="34"><div><strong>${esc(site.name)}</strong><small>${esc(site.church)} 청년부 · ${esc(site.denomination)}</small></div></div>
+        <div class="ft-icons">${icons}${church}</div>
+      </div>
+      <dl class="ft-info">
+        <dt>주소</dt><dd>${esc(site.address)}<span class="ft-maps">${maps}</span></dd>
+        <dt>전화</dt><dd><a href="tel:${esc(site.phone)}">${esc(site.phone)}</a></dd>
+        <dt>예배</dt><dd>주일 오후 4시 · ${esc(site.place)}</dd>
+      </dl>
+      <div class="ft-bottom"><span>© ${esc(site.church)} 청년부 ${esc(site.name)}</span><a href="/admin">간사님 공간</a></div>
     </div>`;
 }
 

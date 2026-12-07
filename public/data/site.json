@@ -7,14 +7,34 @@
   "verse": "내가 반드시 너와 함께 있으리라",
   "verseRef": "출애굽기 3:12",
   "worship": [
-    { "name": "엔션워십", "when": "주일 오후 4시", "where": "본당 · 유튜브 생중계", "desc": "청년부 주일 예배입니다. 예배 후 진모임으로 한 주의 삶과 말씀을 나눕니다." },
-    { "name": "엔션투게더", "when": "주일 오후 3시 20분", "where": "1층", "desc": "예배 전에 먼저 와서 나누는 시간입니다." },
-    { "name": "수요큐티예배", "when": "수요일 오후 7시 30분", "where": "본당 · 유튜브", "desc": "한 주의 큐티 말씀을 함께 묵상하고 나눕니다." },
-    { "name": "엔션 금요기도회", "when": "금요일 오후 8시", "where": "본당", "desc": "진별로 돌아가며 인도하는 청년부 기도회입니다." }
+    {
+      "name": "엔션워십",
+      "when": "주일 오후 4시",
+      "where": "2층 본당 · 유튜브 생중계",
+      "desc": "청년부 주일 예배입니다. 예배 후 진모임으로 한 주의 삶과 말씀을 나눕니다."
+    },
+    {
+      "name": "엔션투게더",
+      "when": "주일 오후 3시 20분",
+      "where": "1층",
+      "desc": "예배 전에 먼저 와서 나누는 시간입니다."
+    },
+    {
+      "name": "수요큐티예배",
+      "when": "수요일 오후 7시 30분",
+      "where": "2층 본당 · 유튜브",
+      "desc": "한 주의 큐티 말씀을 함께 묵상하고 나눕니다."
+    },
+    {
+      "name": "엔션 금요기도회",
+      "when": "금요일 오후 8시",
+      "where": "2층 본당",
+      "desc": "진별로 돌아가며 인도하는 청년부 기도회입니다."
+    }
   ],
   "online": {
     "note": "온라인으로 예배드릴 때는 유튜브 댓글로 이름을 남겨 주세요. 예배 참석 인원을 확인하는 데 씁니다.",
-    "live": "https://www.youtube.com/channel/UCYgn8kb7u0FHiZLwmN_A98Q/live"
+    "live": "https://www.youtube.com/@_enssionworship5633/live"
   },
   "offering": {
     "bank": "기업은행",
@@ -23,15 +43,65 @@
     "memo": "보내는 분 이름에 '이름(주정, 십일조, 감사, 선교 등)'으로 적어 주세요."
   },
   "staff": [
-    { "name": "양근주", "role": "간사" },
-    { "name": "이요한", "role": "강도사" }
+    {
+      "name": "박창열",
+      "role": "담임목사"
+    },
+    {
+      "name": "양근주",
+      "role": "간사"
+    },
+    {
+      "name": "이요한",
+      "role": "강도사"
+    }
   ],
-  "address": "입력 예정",
+  "address": "경기도 수원시 영통구 동수원로537번길 36-11",
   "mapLink": "",
   "social": [
-    { "key": "youtube", "name": "유튜브", "href": "https://www.youtube.com/channel/UCYgn8kb7u0FHiZLwmN_A98Q" },
-    { "key": "instagram", "name": "인스타그램", "href": "https://www.instagram.com/enssion_worship/" },
-    { "key": "blog", "name": "블로그", "href": "https://blog.naver.com/didrmswn" }
+    {
+      "key": "youtube",
+      "name": "유튜브",
+      "href": "https://www.youtube.com/@_enssionworship5633"
+    },
+    {
+      "key": "instagram",
+      "name": "청년부",
+      "label": "청년부 인스타그램",
+      "href": "https://www.instagram.com/enssion_worship/"
+    },
+    {
+      "key": "instagram2",
+      "name": "신혼부부",
+      "label": "신혼부부 인스타그램",
+      "href": "https://www.instagram.com/enssion_newlyweds/"
+    },
+    {
+      "key": "blog",
+      "name": "블로그",
+      "label": "네이버 블로그",
+      "href": "https://blog.naver.com/didrmswn"
+    }
   ],
-  "churchLink": { "name": "경원교회 홈페이지", "href": "https://www.kwchurch.co.kr/" }
+  "churchLink": {
+    "name": "경원교회 홈페이지",
+    "href": "https://www.kwchurch.co.kr/"
+  },
+  "denomination": "대한예수교장로회",
+  "phone": "031-212-6929",
+  "place": "2층 본당",
+  "mapLinks": [
+    {
+      "name": "네이버",
+      "href": "https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EB%8F%99%EC%88%98%EC%9B%90%EB%A1%9C537%EB%B2%88%EA%B8%B8%2036-11"
+    },
+    {
+      "name": "카카오",
+      "href": "https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EB%8F%99%EC%88%98%EC%9B%90%EB%A1%9C537%EB%B2%88%EA%B8%B8%2036-11"
+    },
+    {
+      "name": "구글",
+      "href": "https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EB%8F%99%EC%88%98%EC%9B%90%EB%A1%9C537%EB%B2%88%EA%B8%B8%2036-11"
+    }
+  ]
 }

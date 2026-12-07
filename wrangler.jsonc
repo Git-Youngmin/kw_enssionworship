@@ -1,0 +1,12 @@
+{
+  // Cloudflare Pages 프로젝트 이름과 같아야 함
+  "name": "kw-enssionworship",
+  "compatibility_date": "2026-12-01",
+  // public 폴더를 그대로 배포 (빌드 없음). functions/ 폴더는 Pages Functions 로 자동 인식
+  "pages_build_output_dir": "./public",
+  // 이번 주 안내 · 새가족 등록카드 저장소 (KV)
+  "kv_namespaces": [
+    { "binding": "DATA", "id": "67968d33b0d74c109e76b8cec3d39aef" }
+  ]
+  // ADMIN_PASSWORD 는 파일에 적지 않고 Cloudflare 대시보드에서 '비밀'로 추가
+}

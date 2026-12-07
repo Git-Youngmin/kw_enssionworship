@@ -48,11 +48,9 @@ tools/
 1. **Workers & Pages → 만들기 → Pages → Git 연결** → 이 저장소 선택
    - 프로젝트 이름: `kw-enssionworship` (주소가 `kw-enssionworship.pages.dev`가 됨. 이름에 `_`는 쓸 수 없어서 `-` 사용)
    - 프로덕션 브랜치 `main`, 빌드 명령 비움, 빌드 출력 디렉터리 `public`
-2. **Workers & Pages → KV → 만들기** → 이름 `enssion-data`
-3. Pages 프로젝트 → **설정 → 바인딩 → 추가 → KV 네임스페이스**
-   - 변수 이름 `DATA` (꼭 이 이름), 네임스페이스 `enssion-data`
-4. 같은 설정의 **변수 및 비밀** → `ADMIN_PASSWORD`를 **비밀(Secret)** 로 추가
-5. **배포 → 최신 배포 다시 시도**
+2. KV `enssion-data`는 만들어져 있고 `wrangler.jsonc`에 연결되어 있습니다. (대시보드 바인딩 설정은 필요 없음)
+3. Pages 프로젝트 → **설정 → 변수 및 비밀** → `ADMIN_PASSWORD`를 **비밀(Secret)** 로 추가
+4. **배포 → 최신 배포 다시 시도**
 
 KV를 연결하기 전에도 사이트는 열립니다. 이번 주 안내는 `news.json` 기본값이 보이고, 등록카드 저장만 "저장 공간이 아직 연결되지 않았어요"라고 나옵니다.
 

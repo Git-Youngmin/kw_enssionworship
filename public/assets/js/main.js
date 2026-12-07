@@ -53,7 +53,7 @@ function renderHeader(site) {
   header.className = "site-header";
   header.innerHTML = `
     <div class="container">
-      <a class="logo" href="/"><span class="logo-text"><small>${esc(site.church)} 청년부</small><strong>${esc(site.name)}</strong></span></a>
+      <a class="logo" href="/"><img class="logo-ico" src="/favicon.svg" alt="" width="36" height="36"><span class="logo-text"><small>${esc(site.church)} 청년부</small><strong>${esc(site.name)}</strong></span></a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">메뉴</button>
       <ul class="nav" id="site-nav">${links}</ul>
     </div>`;

@@ -50,10 +50,11 @@ a { color: var(--dusk-soft); }
 /* ---------- 머리띠 (경원교회 홈페이지와 같은 밝은 머리띠) ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
 .site-header .container { display: flex; align-items: center; gap: 12px; min-height: 68px; }
-.logo { text-decoration: none; margin-right: auto; display: inline-flex; }
+.logo { text-decoration: none; margin-right: auto; display: inline-flex; align-items: center; gap: 9px; }
+.logo-ico { width: 36px; height: 36px; border-radius: 9px; }
 .logo-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.15; }
 .logo small { font-size: 11px; letter-spacing: .12em; color: var(--muted); font-weight: 500; }
-.logo strong { font-size: 24px; font-weight: 800; letter-spacing: .08em; color: var(--dusk); }
+.logo strong { font-size: 22px; font-weight: 800; letter-spacing: .08em; color: var(--dusk); }
 .menu-toggle { display: none; background: var(--dusk); border: 0; color: #fff; border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .nav a { display: block; color: var(--ink); text-decoration: none; padding: 10px 14px; font-size: 16px; font-weight: 600; border-bottom: 2px solid transparent; }
@@ -72,47 +73,60 @@ a { color: var(--dusk-soft); }
   .nav .nav-cta a { margin: 12px 0 0; text-align: center; padding: 14px; }
 }
 
-/* ---------- 홈 첫 화면 (경원교회 홈페이지 첫 화면과 같은 구성) ---------- */
-.home-intro { position: relative; isolation: isolate; overflow: hidden; background: #f9f8fb; padding: 48px 0 32px; }
-.home-intro::before { content: ""; position: absolute; z-index: -1; inset: -25%; pointer-events: none;
-  background: radial-gradient(ellipse at 12% 18%, rgba(255,218,210,.58), transparent 38%), radial-gradient(ellipse at 55% 8%, rgba(210,222,255,.68), transparent 43%), radial-gradient(ellipse at 90% 62%, rgba(221,211,249,.58), transparent 40%), radial-gradient(ellipse at 42% 94%, rgba(211,238,232,.54), transparent 40%);
-  animation: home-aurora 22s ease-in-out infinite alternate; }
-@keyframes home-aurora { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(2%, 2%, 0) scale(1.06); } }
-.intro-grid { display: grid; gap: 32px; align-items: center; }
-.intro-label { display: inline-block; font-size: 13px; font-weight: 700; color: #375779; margin: 0 0 20px; }
-.intro-copy h1 { font-size: clamp(32px, 4.2vw, 54px); font-weight: 800; line-height: 1.3; letter-spacing: -.055em; color: var(--dusk); }
-.intro-copy h1 span { background: linear-gradient(100deg, #285c98, #7547a3, #287c80, #405b9b, #285c98); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: scripture-color 14s ease-in-out infinite alternate; }
-@keyframes scripture-color { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-@media (forced-colors: active) { .intro-copy h1 span { background: none; -webkit-text-fill-color: currentColor; } }
-.intro-description { color: #555; margin: 24px 0 10px; font-size: 17px; }
-.intro-scripture { color: #555d70; font-size: 14px; font-weight: 600; margin: 0 0 24px; }
-.intro-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.intro-actions .btn { padding: 12px 18px; min-height: 48px; }
-.intro-note { font-size: 13px; color: #606761; margin: 18px 0 0; }
-.intro-note .cd-main { font-weight: 700; color: var(--dusk); }
-.intro-note a { color: inherit; margin-left: 6px; }
+/* ---------- 홈 첫 화면: 사람 가득한 예배당 사진이 배경 ---------- */
+.home-intro { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: var(--dusk); padding: 20px 0 26px; }
+.hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.home-intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(18,26,50,.5) 0%, rgba(18,26,50,.78) 100%); }
+.intro-label { display: inline-block; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.82); margin: 0 0 8px; }
+.intro-copy h1 { font-size: clamp(26px, 7.4vw, 54px); font-weight: 800; line-height: 1.28; letter-spacing: -.05em; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.intro-copy h1 span { color: var(--glow); }
+.intro-copy .dt { display: none; }
+.intro-description { margin: 10px 0 14px; font-size: 14px; color: rgba(255,255,255,.9); }
+.intro-description .ref { color: rgba(255,255,255,.65); white-space: nowrap; }
+.intro-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.intro-actions .btn { padding: 8px 16px; min-height: 40px; font-size: 14px; }
+.intro-note { font-size: 12px; color: rgba(255,255,255,.78); margin: 12px 0 0; }
+.intro-note .cd-main { font-weight: 700; color: #fff; }
+.intro-note a { color: inherit; margin-left: 4px; }
 .intro-note .live-dot { margin-right: 4px; }
-.home-intro [data-countdown].is-live .cd-main { color: #c4382d; }
-.intro-photo { margin: 0; overflow: hidden; border-radius: 32px 110px 32px 110px; background: #eee9df; box-shadow: 0 24px 55px rgba(53,62,92,.13); }
-.intro-photo img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 40%; }
-@media (min-width: 961px) { .intro-grid { grid-template-columns: 1.1fr 1fr; gap: 48px; } .home-intro { padding-bottom: 56px; } }
-@media (max-width: 600px) { .intro-photo { border-radius: 22px 64px 22px 64px; } }
-.live-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #ff5a4f; box-shadow: 0 0 0 0 rgba(255,90,79,.6); animation: pulse 1.6s infinite; }
-@keyframes pulse { to { box-shadow: 0 0 0 10px rgba(255,90,79,0); } }
+.home-intro [data-countdown].is-live .cd-main { color: #ff9a8f; }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff5a4f; box-shadow: 0 0 0 0 rgba(255,90,79,.6); animation: pulse 1.6s infinite; }
+@keyframes pulse { to { box-shadow: 0 0 0 9px rgba(255,90,79,0); } }
+@media (min-width: 761px) {
+  .home-intro { padding: 76px 0 104px; }
+  .home-intro::before { background: linear-gradient(90deg, rgba(18,26,50,.88) 0%, rgba(18,26,50,.62) 52%, rgba(18,26,50,.18) 100%); }
+  .intro-copy { max-width: 560px; }
+  .intro-copy .dt { display: inline; }
+  .intro-label { font-size: 14px; margin-bottom: 18px; }
+  .intro-description { font-size: 18px; margin: 22px 0 24px; }
+  .intro-actions .btn { padding: 12px 22px; min-height: 48px; font-size: 16px; }
+  .intro-note { font-size: 14px; margin-top: 20px; }
+}
 
-/* 바로가기 */
-.quick { position: relative; z-index: 5; margin-top: 24px; }
-.quick ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
-.quick a { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 8px; text-align: center; text-decoration: none; color: var(--ink); transition: background .2s, color .2s; }
-.quick li + li a { border-left: 1px solid var(--line); }
-.quick a:hover { background: var(--dusk); color: #fff; }
-.quick .ico { width: 30px; height: 30px; color: var(--gold); }
-.quick strong { font-size: 16px; }
-@media (max-width: 600px) {
-  .quick ul { grid-template-columns: repeat(3, 1fr); }
-  .quick li:nth-child(4) a { border-left: 0; }
-  .quick li:nth-child(n+4) a { border-top: 1px solid var(--line); }
-  .quick li:nth-child(5) { grid-column: span 2; }
+/* 바로가기 타일: 아이콘 + 제목 + 한 줄 설명 (AI 총괄 홈페이지처럼 촘촘하게) */
+.tiles { position: relative; z-index: 5; margin-top: 12px; }
+.tiles ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tiles a { display: flex; align-items: center; gap: 10px; height: 100%; padding: 9px 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); box-shadow: 0 6px 16px -10px rgba(28,40,70,.25); }
+.tiles a:hover { border-color: var(--dusk-soft); }
+.tile-ico { flex: none; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: #eef1fa; color: var(--dusk-soft); }
+.tile-ico svg { width: 22px; height: 22px; }
+.tiles li:nth-child(2) .tile-ico { background: #fbf1df; color: #a8741b; }
+.tiles li:nth-child(3) .tile-ico { background: #e6f3ee; color: #2f7a68; }
+.tiles li:nth-child(4) .tile-ico { background: #f6e9ee; color: #a24a67; }
+.tiles li:nth-child(6) a { background: var(--dusk); color: #fff; border-color: var(--dusk); }
+.tiles li:nth-child(6) .tile-ico { background: var(--glow); color: var(--dusk); }
+.tiles li:nth-child(6) small { color: rgba(255,255,255,.75); }
+.tile-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.tile-txt strong { font-size: 14px; }
+.tile-txt small { font-size: 11.5px; color: var(--muted); }
+@media (min-width: 761px) {
+  .tiles { margin-top: -48px; }
+  .tiles ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tiles a { padding: 14px 16px; gap: 14px; border-radius: 16px; }
+  .tile-ico { width: 48px; height: 48px; border-radius: 14px; }
+  .tile-ico svg { width: 26px; height: 26px; }
+  .tile-txt strong { font-size: 16px; }
+  .tile-txt small { font-size: 13px; }
 }
 
 /* ---------- 버튼 ---------- */
@@ -234,3 +248,50 @@ main { display: block; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0; padding: 0; }
 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 200; }
+
+/* ---------- 모바일 촘촘하게 (390px 기준) ---------- */
+@media (max-width: 600px) {
+  body { font-size: 15px; line-height: 1.55; }
+  .container { width: min(var(--max), 100% - 24px); }
+  .site-header .container { min-height: 52px; }
+  .nav { inset: 52px 0 auto; }
+  .section { padding: 22px 0; }
+  .section + .section { padding-top: 0; }
+  .section-head { margin-bottom: 10px; }
+  .section-head h2 { font-size: 18px; }
+  .section-head a { font-size: 13px; }
+  .page-head { padding: 22px 0 18px; }
+  .page-head h1 { font-size: 24px; }
+  .page-head p { font-size: 14px; margin-top: 4px; }
+  .rows > li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; padding: 8px 12px; }
+  .rows .row-title { flex: 0 0 100%; }
+  .rows .row-when { text-align: left; }
+  .rows .row-meta { grid-column: auto; }
+  .rows .row-when + .row-meta::before { content: "· "; }
+  .rows .row-note { flex: 0 0 100%; }
+  .row-title { font-size: 14.5px; }
+  .row-when { font-size: 13px; }
+  .row-meta, .row-note { font-size: 12.5px; }
+  .notice { padding: 10px 12px; margin-bottom: 8px; }
+  .notice p { font-size: 13px; }
+  .times { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .time-item { padding: 9px 11px; }
+  .time-item h3 { font-size: 14.5px; }
+  .time-item .when { font-size: 13px; }
+  .time-item .where { font-size: 12px; }
+  .time-item p { font-size: 12.5px; margin-top: 4px; }
+  .welcome-band { padding: 14px; gap: 10px; }
+  .welcome-band h2 { font-size: 18px; }
+  .welcome-band p { font-size: 13.5px; }
+  .post-img { width: 84px; }
+  .post-body { padding: 8px 10px; gap: 2px; }
+  .post-title { font-size: 13.5px; line-height: 1.4; }
+  .groups, .steps { gap: 8px; }
+  .group, .steps > li { padding: 12px; }
+  .steps > li { padding-left: 54px; }
+  .steps > li::before { left: 12px; top: 12px; width: 30px; height: 30px; }
+  .group h3, .steps h3 { font-size: 15.5px; }
+  .group p, .steps p { font-size: 13.5px; margin-top: 3px; }
+  .account { padding: 14px; }
+  .site-footer { margin-top: 28px; padding: 22px 0 28px; }
+}

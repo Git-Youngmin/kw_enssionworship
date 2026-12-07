@@ -380,3 +380,5 @@ main { display: block; }
   .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .post-title { font-size: 14px; }
 }
+
+.prose p.slogan { font-family: var(--serif); font-size: 18px; color: var(--dusk); border-left: 3px solid var(--glow); padding-left: 12px; margin: 14px 0; }

@@ -24,7 +24,7 @@
   <div class="container prose">
     <blockquote class="scripture"><span data-site="verse"></span><cite><span data-site="verseRef"></span> · 올해의 말씀</cite></blockquote>
     <p>엔션워십은 대학생과 직장인, 신혼부부까지 함께 모이는 청년 공동체입니다. 주일 오후 4시에 예배하고, 예배 후에는 진모임으로 한 주의 말씀과 기도제목을 나눕니다.</p>
-    <p><span class="todo">엔션워십 이름의 뜻 · 비전 문구 입력 예정</span></p>
+    <p class="slogan" data-site="slogan"></p>
   </div>
 </section>
 
@@ -55,6 +55,7 @@
       <li><span class="row-title">전화</span><span class="row-meta"><a data-tel href="#"></a></span></li>
       <li><span class="row-title">예배 장소</span><span class="row-meta"><span data-site="place"></span> (엔션워십 · 수요큐티예배 · 금요기도회)</span></li>
       <li><span class="row-title">지도 보기</span><span class="row-meta" id="map-links"></span></li>
+      <li><span class="row-title">교회 홈페이지</span><span class="row-meta" id="church-links"></span></li>
       <li><span class="row-title">처음 오셨다면</span><span class="row-meta">예배 전에 조금 일찍 오시면 안내해 드려요. 새가족 등록 후 새가족반으로 연결해 드려요.</span></li>
     </ul>
   </div>
@@ -63,6 +64,7 @@
   fetch('/data/site.json').then(r => r.json()).then(s => {
     document.getElementById('staff-list').innerHTML = s.staff.map(p => `<li><strong>${p.name}</strong><span>${p.role}</span></li>`).join('');
     const t = document.querySelector('[data-tel]'); t.textContent = s.phone; t.href = 'tel:' + s.phone;
+    document.getElementById('church-links').innerHTML = s.churchLinks.map(m => `<a href="${m.href}" target="_blank" rel="noopener">${m.name}</a>`).join(' · ');
     document.getElementById('map-links').innerHTML = s.mapLinks.map(m => `<a href="${m.href}" target="_blank" rel="noopener">${m.name}</a>`).join(' · ');
   });
 </script>

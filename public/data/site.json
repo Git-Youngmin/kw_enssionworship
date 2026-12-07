@@ -45,15 +45,31 @@
   "staff": [
     {
       "name": "박창열",
-      "role": "담임목사"
-    },
-    {
-      "name": "양근주",
-      "role": "간사"
+      "role": "청년부 담임 목사"
     },
     {
       "name": "이요한",
-      "role": "강도사"
+      "role": "청년부 총괄"
+    },
+    {
+      "name": "최지우",
+      "role": "대학부 담당 간사"
+    },
+    {
+      "name": "이의석",
+      "role": "직장인 담당 간사"
+    },
+    {
+      "name": "김다솔",
+      "role": "엔션워십팀 담당 간사"
+    },
+    {
+      "name": "박기하",
+      "role": "새가족반 담당 간사"
+    },
+    {
+      "name": "양근주",
+      "role": "신혼목장 담당 간사"
     }
   ],
   "address": "경기도 수원시 영통구 동수원로537번길 36-11",
@@ -102,6 +118,26 @@
     {
       "name": "구글",
       "href": "https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%20%EB%8F%99%EC%88%98%EC%9B%90%EB%A1%9C537%EB%B2%88%EA%B8%B8%2036-11"
+    }
+  ],
+  "slogan": "주님 한 분만으로 꿈이 있는 교회, 수원 경원교회의 청년부입니다.",
+  "postcode": "16503",
+  "churchLinks": [
+    {
+      "name": "청년부 소개",
+      "href": "https://www.kwchurch.co.kr/main/sub.html?pageCode=10"
+    },
+    {
+      "name": "청년부 주보",
+      "href": "https://www.kwchurch.co.kr/main/sub.html?pageCode=24"
+    },
+    {
+      "name": "청년부 앨범",
+      "href": "https://www.kwchurch.co.kr/main/sub.html?pageCode=29"
+    },
+    {
+      "name": "예배 안내",
+      "href": "https://www.kwchurch.co.kr/main/sub.html?pageCode=4"
     }
   ]
 }

@@ -1,0 +1,13 @@
+# Cloudflare Pages 응답 헤더 (기본 보안 설정)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# 간사님 공간 · 등록카드는 다른 사이트 안에 끼워 넣지 못하게, 검색에도 안 나오게
+/admin
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex
+/welcome/*
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c2846">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/welcome.css">
+<title>환영합니다 | 엔션워십</title>
+</head>
+<body class="kiosk">
+<div class="k-top">
+  <a class="k-brand" href="/">엔션워십<small>경원교회 청년부</small></a>
+  <a class="btn btn-glow" href="/welcome/register">등록카드 쓰기</a>
+</div>
+
+<main class="slides" id="slides" aria-roledescription="슬라이드" aria-live="polite">
+  <section class="slide glow" aria-label="환영">
+    <h2>엔션워십에 오신 걸<br>환영해요</h2>
+    <p class="verse"><span data-site="verse"></span><cite data-site="verseRef"></cite></p>
+    <p class="sub">수원 영통 · 아주대 근처에서 대학생, 직장인, 신혼부부가 함께 예배하는 경원교회 청년부예요.</p>
+  </section>
+
+  <section class="slide" aria-label="예배">
+    <div class="split">
+      <div>
+        <h2>매주 주일<br>오후 4시</h2>
+        <p class="sub">본당에서 함께 예배하고, 유튜브로도 생중계해요. 예배 후에는 진모임으로 한 주를 나눠요.</p>
+      </div>
+      <ul class="k-list" id="k-worship"></ul>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="공동체">
+    <h2>예배 밖에서도<br>함께해요</h2>
+    <div class="photo-grid" id="k-photos"></div>
+  </section>
+
+  <section class="slide" aria-label="새가족반">
+    <div class="split">
+      <div>
+        <h2>처음이면<br>새가족반부터</h2>
+        <p class="sub">3~4주 동안 교회와 청년부를 천천히 소개해 드려요. 대학생반과 직장인반이 따로 있어요.</p>
+      </div>
+      <ol class="k-steps">
+        <li><strong>등록카드 쓰기</strong><span>지금 이 태블릿에서 2분이면 돼요</span></li>
+        <li><strong>새가족반</strong><span>주일 오후 2시 30분, 3~4주 과정</span></li>
+        <li><strong>진 배정</strong><span>또래와 함께할 진모임으로 연결해 드려요</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide glow" aria-label="등록">
+    <h2>함께해 주셔서<br>고마워요</h2>
+    <p class="sub">등록카드를 써 주시면 간사님이 직접 연락드릴게요.</p>
+    <a class="big-cta" href="/welcome/register">등록카드 쓰기</a>
+  </section>
+</main>
+
+<nav class="k-nav" aria-label="슬라이드 넘기기">
+  <button class="k-arrow" id="prev" aria-label="이전">‹</button>
+  <div class="k-dots" id="dots"></div>
+  <button class="k-arrow" id="next" aria-label="다음">›</button>
+</nav>
+<script src="/assets/js/welcome.js" defer></script>
+</body>
+</html>

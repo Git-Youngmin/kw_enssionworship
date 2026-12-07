@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c2846">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/welcome.css">
+<title>새가족 등록카드 | 엔션워십</title>
+</head>
+<body class="kiosk form-page">
+<div class="k-top">
+  <a class="k-brand" href="/welcome/">엔션워십<small>새가족 등록카드</small></a>
+</div>
+<main class="form-wrap">
+  <form class="form-card" id="reg" novalidate autocomplete="off">
+    <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <section data-step="1">
+      <h1>반가워요!</h1>
+      <p class="help">연락을 드리고 새가족반을 안내하기 위해 몇 가지만 여쭤볼게요.</p>
+      <div class="consent">
+        <strong>개인정보 수집 · 이용 동의</strong>
+        <dl>
+          <dt>항목</dt><dd>이름, 연락처, 생년월일, 성별, 학교/직장, 사는 동네, 기도제목</dd>
+          <dt>목적</dt><dd>새가족 연락 · 새가족반 안내 · 진 배정</dd>
+          <dt>보관</dt><dd>청년부 활동 기간 동안 보관하고, 요청하시면 바로 지워요.</dd>
+        </dl>
+        <p style="margin:8px 0 0">동의하지 않으셔도 예배에는 똑같이 함께하실 수 있어요.</p>
+      </div>
+      <label class="check"><input type="checkbox" name="consent"> 위 내용에 동의해요</label>
+    </section>
+
+    <section data-step="2" hidden>
+      <h1>기본 정보</h1>
+      <p class="help">이름과 연락처만 꼭 적어 주세요.</p>
+      <div class="field"><label for="f-name">이름</label><input id="f-name" name="name" maxlength="30" autocomplete="off"></div>
+      <div class="field"><label for="f-phone">연락처</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"></div>
+      <div class="field"><label for="f-birth">생년월일<span class="opt">선택</span></label><input id="f-birth" name="birth" inputmode="numeric" maxlength="10" placeholder="예: 2001.03.15"></div>
+      <div class="field"><span class="label">성별<span class="opt">선택</span></span><div class="choices" data-choice="gender"><button type="button">남</button><button type="button">여</button></div></div>
+      <div class="field"><span class="label">지금은<span class="opt">선택</span></span><div class="choices" data-choice="status"><button type="button">대학생</button><button type="button">직장인</button><button type="button">기타</button></div></div>
+    </section>
+
+    <section data-step="3" hidden>
+      <h1>조금 더 알려 주세요</h1>
+      <p class="help">모두 선택이에요. 편하게 적어 주세요.</p>
+      <div class="field"><label for="f-school">학교 또는 직장</label><input id="f-school" name="school" maxlength="40"></div>
+      <div class="field"><label for="f-area">사는 동네</label><input id="f-area" name="area" maxlength="40" placeholder="예: 영통동"></div>
+      <div class="field"><label for="f-inviter">함께 온 분 · 초대한 분</label><input id="f-inviter" name="inviter" maxlength="30"></div>
+      <div class="field"><label for="f-visited">오게 된 계기</label><input id="f-visited" name="visitedBy" maxlength="40" placeholder="예: 친구 소개, 블로그, 인스타그램"></div>
+      <div class="field"><span class="label">신앙생활은</span><div class="choices" data-choice="faith"><button type="button">처음이에요</button><button type="button">예전에 다녔어요</button><button type="button">다른 교회에서 왔어요</button><button type="button">지금도 다니고 있어요</button></div></div>
+      <div class="field"><label for="f-prayer">함께 기도할 제목</label><textarea id="f-prayer" name="prayer" maxlength="500"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1"></label></div>
+    </section>
+
+    <section data-step="done" hidden>
+      <div class="done">
+        <div class="mark" aria-hidden="true">✓</div>
+        <h1 id="done-title">등록했어요</h1>
+        <p>이번 주 안에 간사님이 연락드릴게요.<br>오늘 예배도 편하게 함께해요.</p>
+        <p id="done-timer" style="font-size:15px"></p>
+        <button class="btn btn-dusk" type="button" id="restart">처음 화면으로</button>
+      </div>
+    </section>
+
+    <p class="error" id="error" role="alert"></p>
+    <div class="form-actions" id="actions">
+      <button class="btn btn-ghost" type="button" id="back">이전</button>
+      <button class="btn btn-dusk" type="submit" id="go">다음</button>
+    </div>
+  </form>
+</main>
+<script src="/assets/js/register.js" defer></script>
+</body>
+</html>

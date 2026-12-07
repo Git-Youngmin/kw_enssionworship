@@ -1,0 +1,210 @@
+/* 엔션워십 공용 디자인
+   콘셉트: "주일 오후 4시" — 해가 기우는 시간에 모이는 예배. 깊은 저녁 남색 + 오후 햇빛 호박색.
+   색을 바꾸려면 아래 :root 변수만 고치면 됩니다. */
+:root {
+  --dusk: #1c2846;        /* 저녁 남색: 머리띠 · 제목 · 주요 버튼 */
+  --dusk-soft: #33426b;
+  --glow: #e3a445;        /* 오후 4시 햇빛: 강조선 · 지금 하는 것 표시 (넓은 면에는 쓰지 않음) */
+  --glow-soft: #fbf1df;
+  --haze: #eef1f7;        /* 바탕 */
+  --paper: #ffffff;
+  --ink: #1e2333;
+  --muted: #5a6378;
+  --line: #d9dee8;
+  --radius-lg: 20px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --max: 1080px;
+  --serif: "Gowun Batang", "Noto Serif KR", serif;
+  --sans: "Pretendard Variable", "Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+a, button, summary, label, input, select, textarea { touch-action: manipulation; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  background: var(--haze);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3 { line-height: 1.25; letter-spacing: -0.03em; text-wrap: balance; margin: 0; }
+p, li { text-wrap: pretty; }
+img { max-width: 100%; display: block; }
+a { color: var(--dusk-soft); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: var(--radius-sm); background: var(--dusk); color: #fff; font-weight: 700; }
+.skip-link:focus-visible { top: 8px; }
+.container { width: min(var(--max), 100% - 32px); margin-inline: auto; }
+
+/* ---------- 머리띠 ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(28, 40, 70, 0.96); backdrop-filter: blur(8px); color: #fff; }
+.site-header .container { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.logo { color: #fff; text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: -0.04em; display: flex; align-items: baseline; gap: 6px; margin-right: auto; }
+.logo small { font-weight: 500; font-size: 12px; opacity: 0.7; letter-spacing: 0; }
+.menu-toggle { display: none; background: none; border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.nav { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.nav a { display: block; color: rgba(255,255,255,.82); text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav a[aria-current="page"] { color: var(--dusk); background: var(--glow); }
+.nav .nav-cta a { color: var(--glow); }
+@media (max-width: 860px) {
+  .menu-toggle { display: block; }
+  .nav { display: none; position: absolute; inset: 56px 0 auto; flex-direction: column; padding: 8px 16px 16px; background: var(--dusk); }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px; border-radius: var(--radius-sm); font-size: 16px; }
+}
+
+/* ---------- 홈 첫 화면: 주일 오후 4시 ---------- */
+.hero {
+  position: relative; overflow: hidden; color: #fff; background: var(--dusk);
+  padding: 44px 0 0;
+}
+.hero::after { /* 오후 햇빛: 처음 열 때 한 번 아래에서 떠오름 */
+  content: ""; position: absolute; left: 50%; bottom: -55%; width: 160%; aspect-ratio: 2 / 1; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(227,164,69,.55), rgba(227,164,69,.12) 55%, transparent 72%);
+  animation: sunrise 1.6s cubic-bezier(.2,.7,.2,1) both; pointer-events: none;
+}
+@keyframes sunrise { from { opacity: 0; transform: translate(-50%, 18%); } to { opacity: 1; transform: translate(-50%, 0); } }
+.hero .container { position: relative; z-index: 1; }
+.hero-kicker { font-size: 15px; color: rgba(255,255,255,.75); margin: 0 0 6px; }
+.hero-time { font-size: clamp(56px, 17vw, 132px); font-weight: 800; line-height: .95; letter-spacing: -0.06em; margin: 0; }
+.hero-time span { display: block; font-size: .42em; letter-spacing: -0.04em; font-weight: 700; color: var(--glow); margin-bottom: .1em; }
+.hero-verse { font-family: var(--serif); font-size: clamp(17px, 4.4vw, 21px); margin: 22px 0 0; color: rgba(255,255,255,.9); line-height: 1.6; }
+.hero-verse cite { display: block; font-style: normal; font-family: var(--sans); font-size: 13px; color: rgba(255,255,255,.6); margin-top: 2px; }
+.countdown {
+  margin-top: 28px; padding: 16px 0 20px; border-top: 1px solid rgba(255,255,255,.18);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+}
+.countdown-text { font-size: 15px; color: rgba(255,255,255,.85); flex: 1 1 200px; }
+.countdown-text strong { display: block; font-size: 22px; color: #fff; letter-spacing: -0.03em; }
+.countdown.is-live .countdown-text strong { color: var(--glow); }
+.live-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #ff5a4f; margin-right: 6px; box-shadow: 0 0 0 0 rgba(255,90,79,.6); animation: pulse 1.6s infinite; }
+@keyframes pulse { to { box-shadow: 0 0 0 10px rgba(255,90,79,0); } }
+
+/* ---------- 버튼 ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 0; font: inherit; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; }
+.btn-glow { background: var(--glow); color: var(--dusk); }
+.btn-dusk { background: var(--dusk); color: #fff; }
+.btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- 하위 페이지 제목 띠 ---------- */
+.page-head { background: var(--dusk); color: #fff; padding: 36px 0 30px; position: relative; overflow: hidden; }
+.page-head::after { content: ""; position: absolute; right: -80px; bottom: -120px; width: 320px; height: 240px; background: radial-gradient(closest-side, rgba(227,164,69,.35), transparent); }
+.page-head h1 { font-size: clamp(28px, 7vw, 40px); font-weight: 800; }
+.page-head p { margin: 8px 0 0; color: rgba(255,255,255,.78); max-width: 40em; }
+
+/* ---------- 본문 구역 ---------- */
+main { display: block; }
+.section { padding: 40px 0; }
+.section + .section { padding-top: 8px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.section-head h2 { font-size: 22px; font-weight: 800; }
+.section-head a { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.lead { color: var(--muted); margin: -8px 0 16px; }
+
+/* 같은 성격의 항목 목록: 가벼운 줄 (그림자 없음) */
+.rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border-radius: var(--radius); border: 1px solid var(--line); }
+.rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 16px; }
+.rows > li + li { border-top: 1px solid var(--line); }
+.row-title { font-weight: 700; }
+.row-meta { color: var(--muted); font-size: 14px; grid-column: 1 / -1; }
+.row-note { font-size: 13px; color: var(--dusk-soft); grid-column: 1 / -1; }
+.row-when { font-size: 14px; font-weight: 600; color: var(--dusk-soft); text-align: right; }
+@media (max-width: 520px) { .rows > li { grid-template-columns: 1fr; } .row-when { text-align: left; } }
+
+/* 예배 시간표: 큰 시간 + 이름 */
+.times { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; }
+.time-item { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--dusk); border-radius: var(--radius); padding: 14px 16px; }
+.time-item.is-main { border-left-color: var(--glow); }
+.time-item h3 { font-size: 17px; font-weight: 800; }
+.time-item .when { font-size: 15px; font-weight: 700; color: var(--dusk-soft); }
+.time-item .where { font-size: 14px; color: var(--muted); }
+.time-item p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+
+/* 캠페인 · 알림 띠 */
+.notice { display: flex; gap: 12px; align-items: flex-start; background: var(--glow-soft); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
+.notice strong { display: block; }
+.notice p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* 블로그 글 카드 (사진이 있어 일반 카드 사용) */
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+.post { display: flex; flex-direction: column; background: var(--paper); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit; border: 1px solid var(--line); }
+.post:hover { border-color: var(--dusk-soft); }
+.post-img { aspect-ratio: 4 / 3; background: var(--line); object-fit: cover; width: 100%; }
+.post-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.post-cat { font-size: 12px; font-weight: 700; color: var(--dusk-soft); }
+.post-title { font-weight: 700; font-size: 15px; line-height: 1.45; }
+.post-date { font-size: 12px; color: var(--muted); margin-top: auto; }
+@media (max-width: 520px) { /* 모바일: 사진 왼쪽 · 글 오른쪽 한 줄 목록으로 촘촘하게 */
+  .posts { gap: 8px; }
+  .post { flex-direction: row; }
+  .post-img { width: 104px; flex: none; aspect-ratio: 1; }
+  .post-body { padding: 10px 12px; }
+}
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.chip { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--dusk); border-color: var(--dusk); color: #fff; }
+
+/* 양육 단계: 실제 순서가 있는 과정이라 번호를 씀 */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 10px; }
+.steps > li { counter-increment: step; position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 16px 64px; }
+.steps > li::before { content: counter(step); position: absolute; left: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--dusk); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.steps > li:first-child::before { background: var(--glow); color: var(--dusk); }
+.steps h3 { font-size: 17px; font-weight: 800; }
+.steps .when { font-size: 14px; color: var(--dusk-soft); font-weight: 600; }
+.steps p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+
+/* 모임 소개 */
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.group { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.group h3 { font-size: 17px; font-weight: 800; }
+.group .when { font-size: 14px; color: var(--dusk-soft); font-weight: 600; }
+.group p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.group a { font-size: 14px; font-weight: 600; display: inline-block; margin-top: 8px; }
+
+/* 헌금 계좌 */
+.account { background: var(--dusk); color: #fff; border-radius: var(--radius-lg); padding: 20px; }
+.account .bank { color: rgba(255,255,255,.7); font-size: 14px; }
+.account .num { font-size: clamp(22px, 6vw, 28px); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.account p { margin: 10px 0 14px; font-size: 14px; color: rgba(255,255,255,.75); }
+
+/* 처음 오셨나요 띠 */
+.welcome-band { background: var(--paper); border-radius: var(--radius-lg); border: 1px solid var(--line); padding: 22px 20px; display: grid; gap: 14px; }
+.welcome-band h2 { font-size: 22px; font-weight: 800; }
+.welcome-band p { margin: 0; color: var(--muted); }
+@media (min-width: 760px) { .welcome-band { grid-template-columns: 1fr auto; align-items: center; padding: 28px; } }
+
+/* 말씀 인용 */
+.scripture { font-family: var(--serif); font-size: 20px; line-height: 1.7; margin: 0; padding: 20px 0 20px 18px; border-left: 3px solid var(--glow); }
+.scripture cite { display: block; font: normal 14px var(--sans); color: var(--muted); margin-top: 4px; }
+
+.prose { max-width: 40em; }
+.prose p { margin: 0 0 12px; }
+.todo { background: repeating-linear-gradient(-45deg, #fff8e9, #fff8e9 8px, #fff 8px, #fff 16px); border: 1px dashed var(--glow); border-radius: var(--radius-sm); padding: 2px 8px; font-size: 14px; color: #8a5a12; }
+
+.staff { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.staff li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 18px; }
+.staff strong { font-size: 17px; }
+.staff span { color: var(--muted); margin-left: 6px; }
+
+.empty { color: var(--muted); padding: 20px; text-align: center; background: var(--paper); border-radius: var(--radius); border: 1px dashed var(--line); }
+
+/* ---------- 바닥글 ---------- */
+.site-footer { margin-top: 48px; padding: 32px 0 40px; background: var(--dusk); color: rgba(255,255,255,.75); font-size: 14px; }
+.site-footer .container { display: grid; gap: 14px; }
+.site-footer strong { color: #fff; font-size: 16px; }
+.site-footer a { color: #fff; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0; padding: 0; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 200; }

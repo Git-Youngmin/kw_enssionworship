@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예배 | 엔션워십</title>
+<meta name="description" content="엔션워십 예배 시간과 온라인 예배, 헌금 안내.">
+<meta property="og:title" content="예배 | 엔션워십">
+<meta property="og:description" content="엔션워십 예배 시간과 온라인 예배, 헌금 안내.">
+<meta name="theme-color" content="#1c2846">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="worship">
+<header id="site-header"></header>
+<main>
+<section class="page-head"><div class="container"><h1>예배</h1><p>주일 오후 4시 엔션워십을 중심으로, 주중에도 말씀과 기도로 함께해요.</p></div></section>
+<section class="section">
+  <div class="container">
+    <div class="times" data-times="full"></div>
+  </div>
+</section>
+
+<section class="section" id="online">
+  <div class="container">
+    <div class="section-head"><h2>온라인 예배</h2></div>
+    <p class="lead" data-site="online.note"></p>
+    <a class="btn btn-dusk" data-site-href="online.live" href="#" target="_blank" rel="noopener">유튜브 생중계 보기</a>
+  </div>
+</section>
+
+<section class="section" id="offering">
+  <div class="container">
+    <div class="section-head"><h2>헌금</h2></div>
+    <div class="account">
+      <div class="bank"><span data-site="offering.bank"></span> · 예금주 <span data-site="offering.holder"></span></div>
+      <div class="num" id="account-num" data-site="offering.account"></div>
+      <p data-site="offering.memo"></p>
+      <button class="btn btn-glow" type="button" data-copy data-copy-from="#account-num">계좌번호 복사</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>예배 스케치</h2><a href="https://blog.naver.com/didrmswn" target="_blank" rel="noopener">블로그</a></div>
+    <div class="posts" data-posts="예배스케치,큐티,기도" data-limit="6"></div>
+  </div>
+</section>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+# 일반 페이지(public/*.html)를 같은 머리 부분으로 한 번에 만듭니다. 처음 세팅용.
+# 이후에는 각 HTML 파일을 직접 고쳐도 됩니다. (다시 실행하면 덮어씀)
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
+
+HEAD = """<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta name="theme-color" content="#1c2846">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="{page}">
+<header id="site-header"></header>
+<main>
+{body}
+</main>
+<footer id="site-footer"></footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+def head(title, lead):
+    return f"""<section class="page-head"><div class="container"><h1>{title}</h1><p>{lead}</p></div></section>"""
+
+PAGES = {}
+
+PAGES["index"] = dict(page="home", title="엔션워십 | 경원교회 청년부", desc="수원 영통 · 아주대 근처 경원교회 청년부 엔션워십. 주일 오후 4시에 함께 예배해요.", body="""
+<section class="hero">
+  <div class="container">
+    <p class="hero-kicker">경원교회 청년부 엔션워십</p>
+    <h1 class="hero-time"><span>매주 주일</span>오후 4시</h1>
+    <p class="hero-verse"><span data-site="verse"></span><cite><span data-site="theme"></span> (<span data-site="verseRef"></span>)</cite></p>
+    <div class="countdown" data-countdown>
+      <div class="countdown-text" aria-live="polite"><strong>&nbsp;</strong><span data-countdown-sub></span></div>
+      <div class="btn-row">
+        <a class="btn btn-glow" data-live-btn data-site-href="online.live" href="#" target="_blank" rel="noopener">유튜브 채널</a>
+        <a class="btn btn-ghost" href="/about#visit">처음 오시는 길</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>이번 주 예배 &amp; 모임</h2><a href="/news">전체 보기</a></div>
+    <div class="notice" data-campaign hidden></div>
+    <ul class="rows" data-news="4"></ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>예배 시간</h2><a href="/worship">예배 안내</a></div>
+    <div class="times" data-times></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="welcome-band">
+      <div>
+        <h2>처음 오셨나요?</h2>
+        <p>혼자 와도 괜찮아요. 예배 후 새가족반에서 청년부를 천천히 소개해 드려요. 대학생, 직장인 모두 환영해요.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-dusk" href="/welcome/register">새가족 등록하기</a>
+        <a class="btn btn-ghost" href="/grow#newcomer">새가족반 알아보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>청년부 이야기</h2><a href="https://blog.naver.com/didrmswn" target="_blank" rel="noopener">블로그에서 더 보기</a></div>
+    <div class="posts" data-posts data-limit="6"></div>
+  </div>
+</section>
+""")
+
+PAGES["about"] = dict(page="about", title="소개 | 엔션워십", desc="경원교회 청년부 엔션워십을 소개합니다.", body=head("엔션워십을 소개해요", "수원 영통 · 아주대 근처에서 20·30 청년들이 함께 예배하고 삶을 나누는 경원교회 청년부입니다.") + """
+<section class="section">
+  <div class="container prose">
+    <blockquote class="scripture"><span data-site="verse"></span><cite><span data-site="verseRef"></span> · 올해의 말씀</cite></blockquote>
+    <p>엔션워십은 대학생과 직장인, 신혼부부까지 함께 모이는 청년 공동체입니다. 주일 오후 4시에 예배하고, 예배 후에는 진모임으로 한 주의 말씀과 기도제목을 나눕니다.</p>
+    <p><span class="todo">엔션워십 이름의 뜻 · 비전 문구 입력 예정</span></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>이렇게 모여요</h2></div>
+    <ul class="rows">
+      <li><span class="row-title">진</span><span class="row-meta">청년부의 기본 공동체예요. 반기마다 새로 편성해요.</span></li>
+      <li><span class="row-title">셀</span><span class="row-meta">진 안의 작은 모임이에요. 셀장과 함께 매주 나눠요.</span></li>
+      <li><span class="row-title">신혼목장</span><span class="row-meta">신혼부부와 아기를 키우는 가정이 함께해요.</span></li>
+      <li><span class="row-title">대표단 · 셀장단</span><span class="row-meta">청년부를 함께 섬기는 리더 모임이에요.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>섬기는 사람들</h2></div>
+    <ul class="staff" id="staff-list"></ul>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="container">
+    <div class="section-head"><h2>오시는 길</h2></div>
+    <ul class="rows">
+      <li><span class="row-title">주소</span><span class="row-meta" data-site="address"></span></li>
+      <li><span class="row-title">예배 장소</span><span class="row-meta">본당 (엔션워십 · 수요큐티예배 · 금요기도회)</span></li>
+      <li><span class="row-title">처음 오셨다면</span><span class="row-meta">예배 전에 조금 일찍 오시면 안내해 드려요. 새가족 등록 후 새가족반으로 연결해 드려요.</span></li>
+    </ul>
+  </div>
+</section>
+<script>
+  fetch('/data/site.json').then(r => r.json()).then(s => {
+    document.getElementById('staff-list').innerHTML = s.staff.map(p => `<li><strong>${p.name}</strong><span>${p.role}</span></li>`).join('');
+  });
+</script>
+""")
+
+PAGES["worship"] = dict(page="worship", title="예배 | 엔션워십", desc="엔션워십 예배 시간과 온라인 예배, 헌금 안내.", body=head("예배", "주일 오후 4시 엔션워십을 중심으로, 주중에도 말씀과 기도로 함께해요.") + """
+<section class="section">
+  <div class="container">
+    <div class="times" data-times="full"></div>
+  </div>
+</section>
+
+<section class="section" id="online">
+  <div class="container">
+    <div class="section-head"><h2>온라인 예배</h2></div>
+    <p class="lead" data-site="online.note"></p>
+    <a class="btn btn-dusk" data-site-href="online.live" href="#" target="_blank" rel="noopener">유튜브 생중계 보기</a>
+  </div>
+</section>
+
+<section class="section" id="offering">
+  <div class="container">
+    <div class="section-head"><h2>헌금</h2></div>
+    <div class="account">
+      <div class="bank"><span data-site="offering.bank"></span> · 예금주 <span data-site="offering.holder"></span></div>
+      <div class="num" id="account-num" data-site="offering.account"></div>
+      <p data-site="offering.memo"></p>
+      <button class="btn btn-glow" type="button" data-copy data-copy-from="#account-num">계좌번호 복사</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>예배 스케치</h2><a href="https://blog.naver.com/didrmswn" target="_blank" rel="noopener">블로그</a></div>
+    <div class="posts" data-posts="예배스케치,큐티,기도" data-limit="6"></div>
+  </div>
+</section>
+""")
+
+PAGES["grow"] = dict(page="grow", title="양육 | 엔션워십", desc="새가족반부터 말씀학교까지, 엔션워십 양육 과정.", body=head("양육", "처음 오신 분부터 말씀을 깊이 알고 싶은 분까지, 단계별로 함께 자라요.") + """
+<section class="section">
+  <div class="container">
+    <ol class="steps" data-steps></ol>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>양육 이야기</h2></div>
+    <div class="posts" data-posts="새가족,교육" data-limit="6"></div>
+  </div>
+</section>
+""")
+
+PAGES["community"] = dict(page="community", title="공동체 | 엔션워십", desc="진모임, 토요또래모임, 신혼목장, 아주대 캠퍼스, 수련회까지.", body=head("공동체", "예배 밖에서도 삶을 나눠요. 진모임부터 캠퍼스, 동호회까지 함께하는 자리가 많아요.") + """
+<section class="section">
+  <div class="container">
+    <div class="groups" data-groups></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>공동체 이야기</h2><a href="https://blog.naver.com/didrmswn" target="_blank" rel="noopener">블로그</a></div>
+    <div class="filters" data-post-filter="community-posts"></div>
+    <div class="posts" id="community-posts" data-posts data-limit="12"></div>
+  </div>
+</section>
+""")
+
+PAGES["news"] = dict(page="news", title="이번 주 안내 | 엔션워십", desc="이번 주 엔션워십 예배와 모임 안내.", body=head("이번 주 예배 &amp; 모임", "매주 토요일에 새 안내가 올라와요.") + """
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>안내</h2><span class="lead" data-news-updated style="margin:0"></span></div>
+    <div class="notice" data-campaign hidden></div>
+    <ul class="rows" data-news></ul>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>헌금 계좌</h2></div>
+    <div class="account">
+      <div class="bank"><span data-site="offering.bank"></span> · 예금주 <span data-site="offering.holder"></span></div>
+      <div class="num" id="account-num" data-site="offering.account"></div>
+      <p data-site="offering.memo"></p>
+      <button class="btn btn-glow" type="button" data-copy data-copy-from="#account-num">계좌번호 복사</button>
+    </div>
+  </div>
+</section>
+""")
+
+PAGES["404"] = dict(page="404", title="페이지를 찾을 수 없어요 | 엔션워십", desc="", body=head("페이지를 찾을 수 없어요", "주소가 바뀌었거나 없는 페이지예요.") + """
+<section class="section"><div class="container btn-row">
+  <a class="btn btn-dusk" href="/">홈으로</a><a class="btn btn-ghost" href="/news">이번 주 안내</a>
+</div></section>
+""")
+
+for name, p in PAGES.items():
+    (ROOT / f"{name}.html").write_text(HEAD.format(**p), encoding="utf-8")
+    print("wrote", name)

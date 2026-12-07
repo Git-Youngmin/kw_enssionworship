@@ -1,0 +1,39 @@
+# 블로그 글 자동 수집: 매일 한국 시간 새벽 5:17 에 네이버 블로그 RSS 를 읽어
+# public/data/blog.json 이 바뀌면 main 에 커밋합니다. (main 에 올라가면 Cloudflare Pages 가 자동 배포)
+# 손으로 돌리려면 GitHub 저장소 Actions 탭 → "블로그 글 수집" → Run workflow
+name: 블로그 글 수집
+
+on:
+  schedule:
+    - cron: "17 20 * * *"   # UTC 20:17 = 한국 시간 05:17
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/fetch_blog.mjs
+      - name: 바뀐 내용 커밋
+        run: |
+          # 가져온 시각(fetchedAt)만 바뀐 경우는 커밋하지 않음
+          if git diff --unified=0 public/data/blog.json | grep -E '^[+-] ' | grep -vq '"fetchedAt"'; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/blog.json
+            git commit -m "블로그 글 목록 갱신"
+            git push
+          else
+            echo "새 글 없음"
+          fi

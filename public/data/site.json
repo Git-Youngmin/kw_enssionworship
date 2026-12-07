@@ -1,0 +1,38 @@
+{
+  "name": "엔션워십",
+  "church": "경원교회",
+  "fullName": "경원교회 청년부 엔션워십",
+  "tagline": "수원 영통 · 아주대 근처에서 20·30 청년들이 함께 예배하는 공동체",
+  "theme": "함께하시는 하나님!",
+  "verse": "내가 반드시 너와 함께 있으리라",
+  "verseRef": "출애굽기 3:12",
+  "mainWorship": { "name": "엔션워십", "weekday": 0, "time": "16:00", "durationMin": 90 },
+  "worship": [
+    { "name": "엔션워십", "when": "주일 오후 4시", "where": "본당 · 유튜브 생중계", "desc": "청년부 주일 예배입니다. 예배 후 진모임으로 한 주의 삶과 말씀을 나눕니다." },
+    { "name": "엔션투게더", "when": "주일 오후 3시 20분", "where": "1층", "desc": "예배 전에 먼저 와서 나누는 시간입니다." },
+    { "name": "수요큐티예배", "when": "수요일 오후 7시 30분", "where": "본당 · 유튜브", "desc": "한 주의 큐티 말씀을 함께 묵상하고 나눕니다." },
+    { "name": "엔션 금요기도회", "when": "금요일 오후 8시", "where": "본당", "desc": "진별로 돌아가며 인도하는 청년부 기도회입니다." }
+  ],
+  "online": {
+    "note": "온라인으로 예배드릴 때는 유튜브 댓글로 이름을 남겨 주세요. 예배 참석 인원을 확인하는 데 씁니다.",
+    "live": "https://www.youtube.com/channel/UCYgn8kb7u0FHiZLwmN_A98Q/live"
+  },
+  "offering": {
+    "bank": "기업은행",
+    "account": "287-254078-01-010",
+    "holder": "염민희",
+    "memo": "보내는 분 이름에 '이름(주정, 십일조, 감사, 선교 등)'으로 적어 주세요."
+  },
+  "staff": [
+    { "name": "양근주", "role": "간사" },
+    { "name": "이요한", "role": "강도사" }
+  ],
+  "address": "입력 예정",
+  "mapLink": "",
+  "social": [
+    { "key": "youtube", "name": "유튜브", "href": "https://www.youtube.com/channel/UCYgn8kb7u0FHiZLwmN_A98Q" },
+    { "key": "instagram", "name": "인스타그램", "href": "https://www.instagram.com/enssion_worship/" },
+    { "key": "blog", "name": "블로그", "href": "https://blog.naver.com/didrmswn" }
+  ],
+  "churchLink": { "name": "경원교회 홈페이지", "href": "https://www.kwchurch.co.kr/" }
+}

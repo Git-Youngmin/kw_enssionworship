@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개 | 엔션워십</title>
+<meta name="description" content="경원교회 청년부 엔션워십을 소개합니다.">
+<meta property="og:title" content="소개 | 엔션워십">
+<meta property="og:description" content="경원교회 청년부 엔션워십을 소개합니다.">
+<meta name="theme-color" content="#1c2846">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="about">
+<header id="site-header"></header>
+<main>
+<section class="page-head"><div class="container"><h1>엔션워십을 소개해요</h1><p>수원 영통 · 아주대 근처에서 20·30 청년들이 함께 예배하고 삶을 나누는 경원교회 청년부입니다.</p></div></section>
+<section class="section">
+  <div class="container prose">
+    <blockquote class="scripture"><span data-site="verse"></span><cite><span data-site="verseRef"></span> · 올해의 말씀</cite></blockquote>
+    <p>엔션워십은 대학생과 직장인, 신혼부부까지 함께 모이는 청년 공동체입니다. 주일 오후 4시에 예배하고, 예배 후에는 진모임으로 한 주의 말씀과 기도제목을 나눕니다.</p>
+    <p><span class="todo">엔션워십 이름의 뜻 · 비전 문구 입력 예정</span></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>이렇게 모여요</h2></div>
+    <ul class="rows">
+      <li><span class="row-title">진</span><span class="row-meta">청년부의 기본 공동체예요. 반기마다 새로 편성해요.</span></li>
+      <li><span class="row-title">셀</span><span class="row-meta">진 안의 작은 모임이에요. 셀장과 함께 매주 나눠요.</span></li>
+      <li><span class="row-title">신혼목장</span><span class="row-meta">신혼부부와 아기를 키우는 가정이 함께해요.</span></li>
+      <li><span class="row-title">대표단 · 셀장단</span><span class="row-meta">청년부를 함께 섬기는 리더 모임이에요.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>섬기는 사람들</h2></div>
+    <ul class="staff" id="staff-list"></ul>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="container">
+    <div class="section-head"><h2>오시는 길</h2></div>
+    <ul class="rows">
+      <li><span class="row-title">주소</span><span class="row-meta" data-site="address"></span></li>
+      <li><span class="row-title">예배 장소</span><span class="row-meta">본당 (엔션워십 · 수요큐티예배 · 금요기도회)</span></li>
+      <li><span class="row-title">처음 오셨다면</span><span class="row-meta">예배 전에 조금 일찍 오시면 안내해 드려요. 새가족 등록 후 새가족반으로 연결해 드려요.</span></li>
+    </ul>
+  </div>
+</section>
+<script>
+  fetch('/data/site.json').then(r => r.json()).then(s => {
+    document.getElementById('staff-list').innerHTML = s.staff.map(p => `<li><strong>${p.name}</strong><span>${p.role}</span></li>`).join('');
+  });
+</script>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

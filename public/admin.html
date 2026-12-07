@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>간사님 공간 | 엔션워십</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body data-page="admin">
+<header id="site-header"></header>
+<main>
+  <section class="page-head"><div class="container"><h1>간사님 공간</h1><p>이번 주 안내를 고치고, 태블릿으로 받은 새가족 등록카드를 확인해요.</p></div></section>
+
+  <section class="section" id="login-box">
+    <div class="container">
+      <form class="a-card" id="login">
+        <label class="a-label" for="pw">비밀번호</label>
+        <div class="a-inline">
+          <input id="pw" type="password" autocomplete="current-password" required>
+          <button class="btn btn-dusk" type="submit">들어가기</button>
+        </div>
+        <p class="a-msg" id="login-msg" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="admin" hidden>
+    <section class="section">
+      <div class="container">
+        <div class="a-tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="cards">새가족 등록카드 <span id="card-count"></span></button>
+          <button role="tab" aria-selected="false" data-tab="news">이번 주 안내 수정</button>
+        </div>
+
+        <div data-panel="cards">
+          <div class="a-bar">
+            <button class="btn btn-ghost" type="button" id="reload">새로고침</button>
+            <button class="btn btn-dusk" type="button" id="csv">엑셀(CSV) 내려받기</button>
+          </div>
+          <p class="a-hint">방금 저장한 카드는 1분쯤 뒤에 목록에 나타날 수 있어요.</p>
+          <div id="cards"></div>
+        </div>
+
+        <div data-panel="news" hidden>
+          <details class="a-card" open>
+            <summary>카톡 안내글 붙여넣기로 채우기</summary>
+            <p class="a-hint">토요일에 올리는 <b>[예배&amp;모임 안내]</b> 글을 그대로 붙여 넣고 [불러오기]를 누르면 아래 칸이 채워져요. 저장은 확인 후에 따로 눌러 주세요.</p>
+            <textarea id="paste" rows="8" placeholder="[예배&모임 안내]&#10;&#10;(사진)&#10;엔션워십 진모임(11.29)&#10;&#10;1. 엔션워십&#10;12월 6일(주일) PM4 @본&유"></textarea>
+            <button class="btn btn-ghost" type="button" id="parse">불러오기</button>
+          </details>
+
+          <div class="a-card">
+            <label class="a-label" for="n-photo">사진 설명 <span class="a-opt">선택</span></label>
+            <input id="n-photo" maxlength="80">
+            <label class="a-label" for="n-ctitle">캠페인 제목 <span class="a-opt">비우면 안 보임</span></label>
+            <input id="n-ctitle" maxlength="60">
+            <label class="a-label" for="n-cdesc">캠페인 설명</label>
+            <input id="n-cdesc" maxlength="200">
+          </div>
+
+          <div id="items"></div>
+          <div class="a-bar">
+            <button class="btn btn-ghost" type="button" id="add">항목 추가</button>
+            <button class="btn btn-dusk" type="button" id="save-news">저장하기</button>
+          </div>
+          <p class="a-msg" id="news-msg" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* 태블릿 전용 화면 (새가족 소개 · 등록카드). 가로 태블릿 기준, 휴대폰에서도 쓸 수 있게.
+   공용 색 변수는 style.css 를 그대로 씀. */
+html, body { height: 100%; }
+html:has(body.kiosk:not(.form-page)) { overflow: hidden; }
+body.kiosk { background: var(--dusk); color: #fff; overflow: hidden; font-size: 18px; user-select: none; -webkit-user-select: none; }
+body.kiosk.form-page { overflow: auto; user-select: auto; -webkit-user-select: auto; }
+
+.k-top { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; }
+.k-brand { font-weight: 800; font-size: 20px; letter-spacing: -0.04em; color: #fff; text-decoration: none; }
+.k-brand small { font-weight: 500; font-size: 13px; opacity: .7; margin-left: 6px; letter-spacing: 0; }
+.k-top .btn { min-height: 44px; }
+
+/* ---------- 슬라이드 ---------- */
+.slides { height: 100%; display: flex; transition: transform .5s cubic-bezier(.2,.7,.2,1); touch-action: pan-y; }
+.slide { flex: 0 0 100%; height: 100%; padding: 84px clamp(24px, 6vw, 80px) 110px; display: grid; align-content: center; gap: 24px; position: relative; overflow: hidden; }
+.slide h2 { font-size: clamp(34px, 6.4vw, 64px); font-weight: 800; letter-spacing: -0.05em; line-height: 1.1; }
+.slide .sub { font-size: clamp(18px, 2.4vw, 24px); color: rgba(255,255,255,.8); max-width: 30em; margin: 0; line-height: 1.6; }
+.slide .verse { font-family: var(--serif); font-size: clamp(22px, 3.2vw, 32px); line-height: 1.6; margin: 0; }
+.slide .verse cite { display: block; font: normal 16px var(--sans); color: rgba(255,255,255,.6); margin-top: 6px; }
+.slide.glow::after { content: ""; position: absolute; left: 50%; bottom: -70%; width: 150%; aspect-ratio: 2/1; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(227,164,69,.5), rgba(227,164,69,.1) 55%, transparent 72%); pointer-events: none; }
+.slide > * { position: relative; z-index: 1; }
+
+.split { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }
+
+.k-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.k-list li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-radius: var(--radius); background: rgba(255,255,255,.07); font-size: 19px; }
+.k-list li:first-child { background: var(--glow); color: var(--dusk); font-weight: 700; }
+.k-list .t { font-weight: 700; }
+.k-list .w { opacity: .85; text-align: right; }
+
+.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.photo-grid figure { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; height: clamp(120px, calc((100dvh - 330px) / 2), 34vw); background: var(--dusk-soft); }
+.photo-grid img { width: 100%; height: 100%; object-fit: cover; }
+.photo-grid figcaption { position: absolute; inset: auto 0 0; padding: 22px 10px 8px; font-size: 15px; font-weight: 700; background: linear-gradient(transparent, rgba(16,22,40,.85)); }
+@media (max-width: 600px) { .photo-grid { grid-template-columns: repeat(2, 1fr); } .photo-grid figure { height: clamp(90px, calc((100dvh - 330px) / 3), 40vw); } }
+
+.k-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 12px; }
+.k-steps li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; gap: 4px 16px; align-items: center; padding: 14px 18px; border-radius: var(--radius); background: rgba(255,255,255,.07); }
+.k-steps li::before { content: counter(s); grid-row: span 2; width: 48px; height: 48px; border-radius: 50%; background: var(--glow); color: var(--dusk); font-weight: 800; font-size: 22px; display: grid; place-items: center; }
+.k-steps strong { font-size: 20px; }
+.k-steps span { color: rgba(255,255,255,.75); font-size: 16px; }
+
+.big-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 72px; padding: 0 44px; border-radius: 999px; background: var(--glow); color: var(--dusk); font-size: 24px; font-weight: 800; text-decoration: none; justify-self: start; }
+
+/* 아래 넘김 막대 */
+.k-nav { position: fixed; inset: auto 0 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px 24px; }
+.k-arrow { width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.4); background: rgba(255,255,255,.06); color: #fff; font-size: 26px; cursor: pointer; }
+.k-arrow:disabled { opacity: .25; cursor: default; }
+.k-dots { display: flex; gap: 8px; }
+.k-dots button { width: 12px; height: 12px; padding: 0; border-radius: 999px; border: 0; background: rgba(255,255,255,.3); cursor: pointer; transition: width .3s; }
+.k-dots button[aria-current="true"] { width: 32px; background: var(--glow); }
+
+/* ---------- 등록카드 ---------- */
+.form-wrap { min-height: 100%; padding: 88px 20px 40px; display: grid; place-items: start center; }
+.form-card { width: min(720px, 100%); background: var(--paper); color: var(--ink); border-radius: 24px; padding: clamp(22px, 4vw, 40px); }
+.progress { display: flex; gap: 6px; margin-bottom: 22px; }
+.progress span { flex: 1; height: 6px; border-radius: 999px; background: var(--line); }
+.progress span.on { background: var(--glow); }
+.form-card h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; }
+.form-card .help { color: var(--muted); margin: 6px 0 22px; font-size: 17px; }
+.field { display: grid; gap: 8px; margin-bottom: 18px; }
+.field > label, .field > .label { font-weight: 700; font-size: 17px; }
+.field .opt { font-weight: 500; color: var(--muted); font-size: 14px; margin-left: 4px; }
+.field input, .field textarea {
+  width: 100%; min-width: 0; font: inherit; font-size: 20px; padding: 14px 16px; border-radius: var(--radius); border: 1.5px solid var(--line); background: #fafbfd; color: var(--ink);
+}
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--dusk); background: #fff; box-shadow: 0 0 0 4px rgba(227,164,69,.35); }
+.field textarea { min-height: 120px; resize: vertical; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button { min-height: 54px; padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; }
+.choices button[aria-pressed="true"] { background: var(--dusk); border-color: var(--dusk); color: #fff; }
+.consent { background: var(--haze); border-radius: var(--radius); padding: 18px 20px; font-size: 16px; line-height: 1.7; margin-bottom: 18px; }
+.consent dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
+.consent dt { font-weight: 700; }
+.consent dd { margin: 0; }
+.check { display: flex; gap: 12px; align-items: center; font-size: 19px; font-weight: 700; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.check input { width: 28px; height: 28px; accent-color: var(--dusk); flex: none; }
+.form-actions { display: flex; gap: 10px; justify-content: space-between; margin-top: 26px; }
+.form-actions .btn { min-height: 60px; padding: 0 30px; font-size: 19px; }
+.form-actions .btn-dusk { flex: 1; max-width: 320px; margin-left: auto; }
+.error { color: #b3261e; font-weight: 700; font-size: 16px; min-height: 1.4em; margin: 10px 0 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.done { text-align: center; padding: 20px 0; }
+.done .mark { width: 88px; height: 88px; margin: 0 auto 18px; border-radius: 50%; background: var(--glow); display: grid; place-items: center; font-size: 44px; color: var(--dusk); }
+.done p { color: var(--muted); font-size: 18px; }

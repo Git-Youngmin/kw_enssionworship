@@ -19,7 +19,7 @@ public/
 ├── assets/css/style.css   공용 디자인 (맨 위 색 변수)
 ├── assets/css/welcome.css 태블릿 화면 전용
 ├── assets/css/admin.css   간사님 공간 전용
-├── assets/js/main.js      메뉴 · 바닥글 · data 채우기 · 카운트다운 · 블로그 카드 · 안내
+├── assets/js/main.js      메뉴 · 바닥글 · data 채우기 · 블로그 카드 · 안내
 ├── assets/js/welcome.js   태블릿 슬라이드
 ├── assets/js/register.js  등록카드
 ├── assets/js/admin.js     간사님 공간

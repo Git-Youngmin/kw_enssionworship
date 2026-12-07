@@ -39,20 +39,28 @@
     <section data-step="2" hidden>
       <h1>기본 정보</h1>
       <p class="help">이름과 연락처만 꼭 적어 주세요.</p>
+      <div class="pair">
       <div class="field"><label for="f-name">이름</label><input id="f-name" name="name" maxlength="30" autocomplete="off"></div>
       <div class="field"><label for="f-phone">연락처</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="pair">
       <div class="field"><label for="f-birth">생년월일<span class="opt">선택</span></label><input id="f-birth" name="birth" inputmode="numeric" maxlength="10" placeholder="예: 2001.03.15"></div>
       <div class="field"><span class="label">성별<span class="opt">선택</span></span><div class="choices" data-choice="gender"><button type="button">남</button><button type="button">여</button></div></div>
+      </div>
       <div class="field"><span class="label">지금은<span class="opt">선택</span></span><div class="choices" data-choice="status"><button type="button">대학생</button><button type="button">직장인</button><button type="button">기타</button></div></div>
     </section>
 
     <section data-step="3" hidden>
       <h1>조금 더 알려 주세요</h1>
       <p class="help">모두 선택이에요. 편하게 적어 주세요.</p>
+      <div class="pair">
       <div class="field"><label for="f-school">학교 또는 직장</label><input id="f-school" name="school" maxlength="40"></div>
       <div class="field"><label for="f-area">사는 동네</label><input id="f-area" name="area" maxlength="40" placeholder="예: 영통동"></div>
+      </div>
+      <div class="pair">
       <div class="field"><label for="f-inviter">함께 온 분 · 초대한 분</label><input id="f-inviter" name="inviter" maxlength="30"></div>
-      <div class="field"><label for="f-visited">오게 된 계기</label><input id="f-visited" name="visitedBy" maxlength="40" placeholder="예: 친구 소개, 블로그, 인스타그램"></div>
+      <div class="field"><label for="f-visited">오게 된 계기</label><input id="f-visited" name="visitedBy" maxlength="40" placeholder="예: 친구 소개, 블로그"></div>
+      </div>
       <div class="field"><span class="label">신앙생활은</span><div class="choices" data-choice="faith"><button type="button">처음이에요</button><button type="button">예전에 다녔어요</button><button type="button">다른 교회에서 왔어요</button><button type="button">지금도 다니고 있어요</button></div></div>
       <div class="field"><label for="f-prayer">함께 기도할 제목</label><textarea id="f-prayer" name="prayer" maxlength="500"></textarea></div>
       <div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1"></label></div>

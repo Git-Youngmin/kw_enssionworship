@@ -93,46 +93,6 @@ function bindSite(site) {
   });
 }
 
-/* ---------- 다음 엔션워십까지 (한국 시간 기준) ---------- */
-function kstNow() {
-  const d = new Date();
-  return new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
-}
-
-function startCountdown(site) {
-  const box = document.querySelector("[data-countdown]");
-  if (!box) return;
-  const { weekday, time, durationMin } = site.mainWorship;
-  const [hh, mm] = time.split(":").map(Number);
-  const main = box.querySelector(".cd-main");
-  const sub = box.querySelector("[data-countdown-sub]");
-  const link = box.querySelector("[data-live-btn]");
-
-  const tick = () => {
-    const now = kstNow();
-    const start = new Date(now);
-    start.setHours(hh, mm, 0, 0);
-    start.setDate(start.getDate() + ((weekday - now.getDay() + 7) % 7));
-    const end = new Date(start.getTime() + durationMin * 60000);
-    if (now >= start && now < end) {
-      box.classList.add("is-live");
-      main.innerHTML = '<span class="live-dot" aria-hidden="true"></span>지금 예배 중이에요';
-      sub.textContent = "·";
-      link.textContent = "유튜브 생중계 보기";
-      return;
-    }
-    if (now >= end) start.setDate(start.getDate() + 7);
-    box.classList.remove("is-live");
-    const mins = Math.max(0, Math.round((start - now) / 60000));
-    const d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
-    main.textContent = d > 0 ? `다음 예배까지 ${d}일 ${h}시간` : h > 0 ? `다음 예배까지 ${h}시간 ${m}분` : `${m}분 뒤 예배가 시작돼요`;
-    sub.textContent = `· ${start.getMonth() + 1}월 ${start.getDate()}일 (주일) 오후 4시 ·`;
-    link.textContent = "유튜브";
-  };
-  tick();
-  setInterval(tick, 30000);
-}
-
 /* ---------- 예배 시간표 ---------- */
 function renderTimes(site) {
   document.querySelectorAll("[data-times]").forEach((el) => {
@@ -241,7 +201,6 @@ function bindCopy() {
     renderHeader(site);
     renderFooter(site);
     bindSite(site);
-    startCountdown(site);
     renderTimes(site);
   } catch (e) { console.error(e); }
 

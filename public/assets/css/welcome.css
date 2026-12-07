@@ -84,3 +84,52 @@ body.kiosk.form-page { overflow: auto; user-select: auto; -webkit-user-select: a
 .done { text-align: center; padding: 20px 0; }
 .done .mark { width: 88px; height: 88px; margin: 0 auto 18px; border-radius: 50%; background: var(--glow); display: grid; place-items: center; font-size: 44px; color: var(--dusk); }
 .done p { color: var(--muted); font-size: 18px; }
+
+/* ---------- 컴팩트 (태블릿 한 화면에 한 단계가 스크롤 없이 들어오게) ---------- */
+.pair { display: grid; gap: 0 14px; }
+@media (min-width: 600px) { .pair { grid-template-columns: 1fr 1fr; } }
+.k-top { padding: 12px 20px; }
+.form-wrap { padding: 68px 16px 24px; }
+.form-card { padding: clamp(16px, 2.6vw, 28px); border-radius: 20px; }
+.progress { margin-bottom: 14px; }
+.progress span { height: 5px; }
+.form-card h1 { font-size: clamp(22px, 3vw, 28px); }
+.form-card .help { margin: 4px 0 14px; font-size: 15px; }
+.field { gap: 5px; margin-bottom: 11px; }
+.field > label, .field > .label { font-size: 15px; }
+.field input, .field textarea { font-size: 18px; padding: 10px 14px; border-radius: 10px; }
+.field textarea { min-height: 72px; }
+.choices { gap: 6px; }
+.choices button { min-height: 44px; padding: 0 18px; font-size: 16px; }
+.consent { padding: 12px 14px; font-size: 14px; line-height: 1.55; margin-bottom: 12px; }
+.consent dl { gap: 2px 12px; }
+.check { padding: 12px 14px; font-size: 17px; }
+.check input { width: 24px; height: 24px; }
+.form-actions { margin-top: 14px; }
+.form-actions .btn { min-height: 52px; padding: 0 26px; font-size: 17px; }
+.error { margin: 6px 0 0; min-height: 1.2em; font-size: 15px; }
+.done { padding: 8px 0; }
+.done .mark { width: 72px; height: 72px; font-size: 36px; margin-bottom: 12px; }
+
+.slide { gap: 16px; padding: 70px clamp(20px, 5vw, 64px) 90px; }
+.slide h2 { font-size: clamp(30px, 5.2vw, 52px); }
+.slide .sub { font-size: clamp(16px, 2vw, 20px); }
+.slide .verse { font-size: clamp(19px, 2.6vw, 26px); }
+.k-list { gap: 8px; }
+.k-list li { padding: 11px 15px; font-size: 17px; }
+.k-steps { gap: 9px; }
+.k-steps li { padding: 11px 15px; grid-template-columns: 40px 1fr; }
+.k-steps li::before { width: 40px; height: 40px; font-size: 19px; }
+.k-steps strong { font-size: 18px; }
+.k-steps span { font-size: 14.5px; }
+.big-cta { min-height: 60px; padding: 0 36px; font-size: 21px; }
+.k-nav { padding: 12px 20px 18px; }
+.k-arrow { width: 50px; height: 50px; font-size: 22px; }
+.photo-grid { gap: 8px; }
+.photo-grid figcaption { font-size: 14px; padding: 18px 8px 6px; }
+@media (max-width: 599px) {
+  body.kiosk { font-size: 16px; }
+  .slide h2 { font-size: 28px; }
+  .photo-grid figure { height: clamp(80px, calc((100dvh - 300px) / 3), 36vw); }
+  .k-list li { font-size: 15px; padding: 9px 12px; }
+}

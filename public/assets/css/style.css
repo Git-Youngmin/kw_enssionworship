@@ -86,10 +86,7 @@ a { color: var(--dusk-soft); }
 .intro-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .intro-actions .btn { padding: 8px 16px; min-height: 40px; font-size: 14px; }
 .intro-note { font-size: 12px; color: rgba(255,255,255,.78); margin: 12px 0 0; }
-.intro-note .cd-main { font-weight: 700; color: #fff; }
-.intro-note a { color: inherit; margin-left: 4px; }
-.intro-note .live-dot { margin-right: 4px; }
-.home-intro [data-countdown].is-live .cd-main { color: #ff9a8f; }
+.intro-note a { color: #fff; font-weight: 600; }
 .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff5a4f; box-shadow: 0 0 0 0 rgba(255,90,79,.6); animation: pulse 1.6s infinite; }
 @keyframes pulse { to { box-shadow: 0 0 0 9px rgba(255,90,79,0); } }
 @media (min-width: 761px) {
@@ -249,49 +246,107 @@ main { display: block; }
 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 200; }
 
-/* ---------- 모바일 촘촘하게 (390px 기준) ---------- */
+/* ---------- 모바일 촘촘하게 (AI 총괄 홈페이지 밀도: 글자 11~14px, 아이콘 행, 좁은 간격) ---------- */
 @media (max-width: 600px) {
-  body { font-size: 15px; line-height: 1.55; }
-  .container { width: min(var(--max), 100% - 24px); }
-  .site-header .container { min-height: 52px; }
-  .nav { inset: 52px 0 auto; }
-  .section { padding: 22px 0; }
+  body { font-size: 14px; line-height: 1.5; letter-spacing: -.015em; }
+  .container { width: min(var(--max), 100% - 20px); }
+  .site-header .container { min-height: 48px; gap: 8px; }
+  .nav { inset: 48px 0 auto; }
+  .logo { gap: 7px; }
+  .logo-ico { width: 28px; height: 28px; border-radius: 8px; }
+  .logo small { font-size: 9.5px; }
+  .logo strong { font-size: 17px; letter-spacing: .05em; }
+  .menu-toggle { padding: 6px 14px; font-size: 13px; }
+  .nav a { padding: 11px 6px; font-size: 14.5px; }
+
+  .home-intro { padding: 14px 0 16px; }
+  .intro-label { font-size: 11px; margin-bottom: 3px; }
+  .intro-copy h1 { font-size: 22px; line-height: 1.25; }
+  .intro-description { font-size: 12.5px; margin: 6px 0 10px; }
+  .intro-actions { gap: 6px; }
+  .intro-actions .btn { min-height: 34px; padding: 5px 14px; font-size: 12.5px; }
+  .intro-note { font-size: 11px; margin-top: 8px; }
+
+  .tiles { margin-top: 8px; }
+  .tiles ul { gap: 6px; }
+  .tiles a { gap: 8px; padding: 7px 8px; border-radius: 12px; box-shadow: none; }
+  .tile-ico { width: 30px; height: 30px; border-radius: 9px; }
+  .tile-ico svg { width: 17px; height: 17px; }
+  .tile-txt strong { font-size: 13px; }
+  .tile-txt small { font-size: 10.5px; }
+
+  .section { padding: 14px 0; }
   .section + .section { padding-top: 0; }
-  .section-head { margin-bottom: 10px; }
-  .section-head h2 { font-size: 18px; }
-  .section-head a { font-size: 13px; }
-  .page-head { padding: 22px 0 18px; }
-  .page-head h1 { font-size: 24px; }
-  .page-head p { font-size: 14px; margin-top: 4px; }
-  .rows > li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; padding: 8px 12px; }
-  .rows .row-title { flex: 0 0 100%; }
-  .rows .row-when { text-align: left; }
-  .rows .row-meta { grid-column: auto; }
+  .section-head { margin-bottom: 6px; }
+  .section-head h2 { font-size: 15px; }
+  .section-head a { font-size: 12px; }
+  .lead { font-size: 13px; margin: -2px 0 8px; }
+
+  .page-head { padding: 14px 0 11px; }
+  .page-head h1 { font-size: 20px; }
+  .page-head p { font-size: 12.5px; margin-top: 3px; line-height: 1.45; }
+
+  .rows { border-radius: 12px; }
+  .rows > li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; padding: 7px 10px; }
+  .rows .row-title { flex: 0 0 100%; font-size: 13.5px; }
+  .rows .row-when { text-align: left; font-size: 12px; }
+  .rows .row-meta { grid-column: auto; font-size: 11.5px; }
   .rows .row-when + .row-meta::before { content: "· "; }
-  .rows .row-note { flex: 0 0 100%; }
-  .row-title { font-size: 14.5px; }
-  .row-when { font-size: 13px; }
-  .row-meta, .row-note { font-size: 12.5px; }
-  .notice { padding: 10px 12px; margin-bottom: 8px; }
-  .notice p { font-size: 13px; }
-  .times { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .time-item { padding: 9px 11px; }
-  .time-item h3 { font-size: 14.5px; }
-  .time-item .when { font-size: 13px; }
-  .time-item .where { font-size: 12px; }
-  .time-item p { font-size: 12.5px; margin-top: 4px; }
-  .welcome-band { padding: 14px; gap: 10px; }
-  .welcome-band h2 { font-size: 18px; }
-  .welcome-band p { font-size: 13.5px; }
-  .post-img { width: 84px; }
-  .post-body { padding: 8px 10px; gap: 2px; }
-  .post-title { font-size: 13.5px; line-height: 1.4; }
-  .groups, .steps { gap: 8px; }
-  .group, .steps > li { padding: 12px; }
-  .steps > li { padding-left: 54px; }
-  .steps > li::before { left: 12px; top: 12px; width: 30px; height: 30px; }
-  .group h3, .steps h3 { font-size: 15.5px; }
-  .group p, .steps p { font-size: 13.5px; margin-top: 3px; }
-  .account { padding: 14px; }
-  .site-footer { margin-top: 28px; padding: 22px 0 28px; }
+  .rows .row-note { flex: 0 0 100%; font-size: 11.5px; }
+  .notice { padding: 8px 10px; margin-bottom: 6px; border-radius: 12px; }
+  .notice strong { font-size: 13px; }
+  .notice p { font-size: 12px; }
+
+  .times { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .time-item { padding: 7px 9px; border-radius: 12px; border-left-width: 3px; }
+  .time-item h3 { font-size: 13px; }
+  .time-item .when { font-size: 12px; }
+  .time-item .where { font-size: 11px; }
+  .time-item p { font-size: 11.5px; margin-top: 3px; line-height: 1.4; }
+
+  .welcome-band { padding: 12px; gap: 8px; border-radius: 14px; }
+  .welcome-band h2 { font-size: 15px; }
+  .welcome-band p { font-size: 12.5px; }
+  .welcome-band .btn { min-height: 34px; padding: 5px 14px; font-size: 12.5px; }
+
+  .posts { gap: 6px; }
+  .post { border-radius: 12px; }
+  .post-img { width: 66px; }
+  .post-body { padding: 6px 9px; gap: 1px; justify-content: center; }
+  .post-cat { font-size: 10.5px; }
+  .post-title { font-size: 12.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .post-date { font-size: 10.5px; margin-top: 0; }
+  .filters { gap: 4px; margin-bottom: 8px; }
+  .chip { padding: 4px 11px; font-size: 12px; }
+
+  .groups, .steps { gap: 6px; }
+  .group, .steps > li { padding: 9px 11px; border-radius: 12px; }
+  .steps > li { padding-left: 46px; }
+  .steps > li::before { left: 10px; top: 9px; width: 26px; height: 26px; font-size: 13px; }
+  .group h3, .steps h3 { font-size: 14px; }
+  .group .when, .steps .when { font-size: 11.5px; }
+  .group p, .steps p { font-size: 12.5px; margin-top: 2px; line-height: 1.45; }
+  .account { padding: 12px; border-radius: 14px; }
+  .account .num { font-size: 20px; }
+  .account p { font-size: 12px; margin: 6px 0 10px; }
+  .account .btn { min-height: 34px; padding: 5px 14px; font-size: 12.5px; }
+  .scripture { font-size: 16px; padding: 10px 0 10px 12px; }
+  .staff li { padding: 8px 12px; }
+  .staff strong { font-size: 14px; }
+  .site-footer { margin-top: 20px; padding: 16px 0 22px; font-size: 12px; }
+  .site-footer strong { font-size: 14px; }
+  .site-footer .container { gap: 8px; }
+}
+
+/* ---------- 태블릿 세로 · 가로 (601~1024px) ---------- */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .container { width: min(var(--max), 100% - 40px); }
+  .section { padding: 26px 0; }
+  .section-head h2 { font-size: 20px; }
+  .home-intro { padding: 48px 0 78px; }
+  .intro-copy h1 { font-size: 40px; }
+  .rows > li { padding: 11px 16px; }
+  .times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .post-title { font-size: 14px; }
 }

@@ -49,7 +49,7 @@ PAGES["index"] = dict(page="home", title="엔션워십 | 경원교회 청년부"
       <a class="btn btn-glow" href="/worship">예배 시간 알아보기</a>
       <a class="btn btn-ghost" href="/about#visit">처음 오시는 길</a>
     </div>
-    <p class="intro-note" data-countdown aria-live="polite"><span class="cd-main"></span> <span data-countdown-sub></span><a data-live-btn data-site-href="online.live" href="#" target="_blank" rel="noopener">유튜브</a></p>
+    <p class="intro-note">본당 예배 · <a data-site-href="online.live" href="#" target="_blank" rel="noopener">유튜브 생중계</a>로도 함께해요</p>
    </div>
   </div>
 </section>

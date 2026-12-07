@@ -20,20 +20,34 @@
 <header id="site-header"></header>
 <main>
 
-<section class="hero">
-  <div class="container">
-    <p class="hero-kicker">경원교회 청년부 엔션워십</p>
-    <h1 class="hero-time"><span>매주 주일</span>오후 4시</h1>
-    <p class="hero-verse"><span data-site="verse"></span><cite><span data-site="theme"></span> (<span data-site="verseRef"></span>)</cite></p>
-    <div class="countdown" data-countdown>
-      <div class="countdown-text" aria-live="polite"><strong>&nbsp;</strong><span data-countdown-sub></span></div>
-      <div class="btn-row">
-        <a class="btn btn-glow" data-live-btn data-site-href="online.live" href="#" target="_blank" rel="noopener">유튜브 채널</a>
-        <a class="btn btn-ghost" href="/about#visit">처음 오시는 길</a>
+<section class="home-intro" aria-labelledby="home-title">
+  <div class="container intro-grid">
+    <div class="intro-copy">
+      <p class="intro-label">수원 영통 · 경원교회 청년부</p>
+      <h1 id="home-title">함께 예배하는<br><span>주일 오후 4시</span><br>엔션워십</h1>
+      <p class="intro-description" data-site="verse"></p>
+      <p class="intro-scripture"><span data-site="theme"></span> · <span data-site="verseRef"></span></p>
+      <div class="intro-actions">
+        <a class="btn btn-dusk" href="/worship">예배 시간 알아보기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="/about#visit">처음 오시는 길</a>
       </div>
+      <p class="intro-note" data-countdown aria-live="polite"><span class="cd-main"></span> <span data-countdown-sub></span><a data-live-btn data-site-href="online.live" href="#" target="_blank" rel="noopener">유튜브</a></p>
     </div>
+    <figure class="intro-photo">
+      <img src="/images/hero.jpg" alt="엔션워십 청년들이 함께 모여 환하게 웃고 있는 모습" fetchpriority="high" width="743" height="557">
+    </figure>
   </div>
 </section>
+
+<nav class="quick container" aria-label="바로가기">
+  <ul>
+    <li><a href="/about"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M24 6v10M19 11h10"/><path d="M10 42V24l14-8 14 8v18"/><path d="M20 42v-9h8v9"/></svg><strong>소개</strong></a></li>
+    <li><a href="/worship"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg><strong>예배</strong></a></li>
+    <li><a href="/grow"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M24 42V22"/><path d="M24 28c-8 0-12-5-12-12 8 0 12 5 12 12Z"/><path d="M24 22c0-7 4-12 12-12 0 7-4 12-12 12Z"/></svg><strong>양육</strong></a></li>
+    <li><a href="/community"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="17" cy="18" r="6"/><circle cx="32" cy="20" r="5"/><path d="M5 40c0-7 5-12 12-12s12 5 12 12"/><path d="M30 29c6 0 11 4 13 11"/></svg><strong>공동체</strong></a></li>
+    <li><a href="/news"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 15h16M16 22h16M16 29h10"/></svg><strong>이번 주 안내</strong></a></li>
+  </ul>
+</nav>
 
 <section class="section">
   <div class="container">

@@ -53,7 +53,7 @@ function renderHeader(site) {
   header.className = "site-header";
   header.innerHTML = `
     <div class="container">
-      <a class="logo" href="/">${esc(site.name)}<small>${esc(site.church)} 청년부</small></a>
+      <a class="logo" href="/"><span class="logo-text"><small>${esc(site.church)} 청년부</small><strong>${esc(site.name)}</strong></span></a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">메뉴</button>
       <ul class="nav" id="site-nav">${links}</ul>
     </div>`;
@@ -104,9 +104,9 @@ function startCountdown(site) {
   if (!box) return;
   const { weekday, time, durationMin } = site.mainWorship;
   const [hh, mm] = time.split(":").map(Number);
-  const strong = box.querySelector("strong");
+  const main = box.querySelector(".cd-main");
   const sub = box.querySelector("[data-countdown-sub]");
-  const btn = box.querySelector("[data-live-btn]");
+  const link = box.querySelector("[data-live-btn]");
 
   const tick = () => {
     const now = kstNow();
@@ -116,18 +116,18 @@ function startCountdown(site) {
     const end = new Date(start.getTime() + durationMin * 60000);
     if (now >= start && now < end) {
       box.classList.add("is-live");
-      strong.innerHTML = '<span class="live-dot" aria-hidden="true"></span>지금 예배 중이에요';
-      sub.textContent = "본당에서, 또는 유튜브 생중계로 함께해요.";
-      btn.textContent = "생중계 보기";
+      main.innerHTML = '<span class="live-dot" aria-hidden="true"></span>지금 예배 중이에요';
+      sub.textContent = "·";
+      link.textContent = "유튜브 생중계 보기";
       return;
     }
     if (now >= end) start.setDate(start.getDate() + 7);
     box.classList.remove("is-live");
     const mins = Math.max(0, Math.round((start - now) / 60000));
     const d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
-    strong.textContent = d > 0 ? `${d}일 ${h}시간 남았어요` : h > 0 ? `${h}시간 ${m}분 남았어요` : `${m}분 뒤 시작해요`;
-    sub.textContent = `다음 엔션워십 ${start.getMonth() + 1}월 ${start.getDate()}일 (주일) 오후 4시`;
-    btn.textContent = "유튜브 채널";
+    main.textContent = d > 0 ? `다음 예배까지 ${d}일 ${h}시간` : h > 0 ? `다음 예배까지 ${h}시간 ${m}분` : `${m}분 뒤 예배가 시작돼요`;
+    sub.textContent = `· ${start.getMonth() + 1}월 ${start.getDate()}일 (주일) 오후 4시 ·`;
+    link.textContent = "유튜브";
   };
   tick();
   setInterval(tick, 30000);

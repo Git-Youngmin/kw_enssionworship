@@ -382,3 +382,103 @@ main { display: block; }
 }
 
 .prose p.slogan { font-family: var(--serif); font-size: 18px; color: var(--dusk); border-left: 3px solid var(--glow); padding-left: 12px; margin: 14px 0; }
+
+/* ---------- 모바일 한 번 더 촘촘하게 (페이지 길이 줄이기) ---------- */
+@media (max-width: 600px) {
+  body { font-size: 13px; line-height: 1.45; }
+  .container { width: min(var(--max), 100% - 16px); }
+  .site-header .container { min-height: 44px; }
+  .nav { inset: 44px 0 auto; }
+
+  .page-head { padding: 10px 0 8px; }
+  .page-head h1 { font-size: 18px; }
+  .page-head p { font-size: 11.5px; margin-top: 2px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .page-head::after { display: none; }
+
+  .section { padding: 10px 0; }
+  .section-head { margin-bottom: 5px; }
+  .section-head h2 { font-size: 14px; }
+  .lead { font-size: 12px; margin: 0 0 6px; }
+  .prose p { font-size: 13px; margin-bottom: 8px; line-height: 1.5; }
+  .prose p.slogan { font-size: 14px; margin: 8px 0; padding-left: 10px; }
+  .scripture { font-size: 14.5px; padding: 6px 0 6px 10px; line-height: 1.55; }
+  .scripture cite { font-size: 11px; margin-top: 1px; }
+
+  /* 이름 + 설명이 한 줄에 들어가는 목록은 좌우로 나눠 쓰기 */
+  .rows > li:not(:has(.row-when)) { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 0 8px; padding: 6px 10px; align-items: baseline; }
+  .rows > li:not(:has(.row-when)) .row-title { flex: none; font-size: 12px; color: var(--dusk-soft); }
+  .rows > li:not(:has(.row-when)) .row-meta { font-size: 12px; line-height: 1.4; color: var(--ink); }
+  .rows > li:not(:has(.row-when)) .row-note { grid-column: 2; }
+
+  .staff { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .staff li { padding: 5px 9px; border-radius: 10px; display: flex; flex-direction: column; line-height: 1.3; }
+  .staff strong { font-size: 12.5px; }
+  .staff span { font-size: 10.5px; margin: 0; }
+
+  .groups { grid-template-columns: 1fr 1fr; gap: 5px; }
+  .group { padding: 7px 9px; border-radius: 10px; }
+  .group h3 { font-size: 12.5px; }
+  .group .when { font-size: 10.5px; }
+  .group p { font-size: 11px; line-height: 1.4; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .group a { font-size: 11px; margin-top: 3px; }
+
+  .steps { gap: 5px; }
+  .steps > li { padding: 7px 10px 7px 40px; border-radius: 10px; }
+  .steps > li::before { left: 9px; top: 8px; width: 23px; height: 23px; font-size: 12px; }
+  .steps h3 { font-size: 13px; display: inline; }
+  .steps .when { font-size: 10.5px; margin-left: 4px; }
+  .steps p { font-size: 11.5px; margin-top: 1px; line-height: 1.4; }
+
+  .times { gap: 5px; }
+  .time-item { padding: 6px 8px; }
+  .time-item h3 { font-size: 12.5px; }
+  .time-item p { font-size: 11px; margin-top: 2px; line-height: 1.35; }
+
+  .account { padding: 9px 11px; border-radius: 12px; }
+  .account .bank { font-size: 11.5px; }
+  .account .num { font-size: 18px; }
+  .account p { font-size: 11px; margin: 3px 0 7px; }
+  .btn { min-height: 32px; padding: 4px 13px; font-size: 12px; }
+  .welcome-band { padding: 9px 11px; gap: 6px; }
+  .welcome-band h2 { font-size: 14px; }
+  .welcome-band p { font-size: 12px; }
+
+  /* 글 목록: 작은 사진 + 두 줄 제목, 분류·날짜는 한 줄 */
+  .posts { gap: 5px; }
+  .post { border-radius: 10px; }
+  .post-img { width: 56px; aspect-ratio: auto; }
+  .post-body { flex-direction: row; flex-wrap: wrap; align-content: center; justify-content: flex-start; align-items: baseline; gap: 0 6px; padding: 5px 8px; }
+  .post-cat { order: 1; font-size: 10px; }
+  .post-date { order: 2; font-size: 10px; margin: 0; color: var(--muted); }
+  .post-title { order: 3; flex: 0 0 100%; font-size: 12px; line-height: 1.3; }
+
+  /* 분류 버튼은 옆으로 밀어서 보기 (줄 바꿈 없이 한 줄) */
+  .filters { flex-wrap: nowrap; overflow-x: auto; gap: 4px; margin: 0 -8px 6px; padding: 0 8px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip { flex: none; padding: 3px 10px; font-size: 11.5px; }
+
+  /* 바닥글: 로고 왼쪽 · 아이콘 오른쪽 한 줄 */
+  .site-footer { margin-top: 12px; padding: 10px 0 12px; font-size: 11.5px; }
+  .ft { gap: 8px; }
+  .ft-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ft-mark { width: 26px; height: 26px; }
+  .ft-brand { gap: 7px; }
+  .ft-brand strong { font-size: 14px; }
+  .ft-brand small { display: none; }
+  .ft-icons { flex-wrap: nowrap; gap: 6px; }
+  .ft-ico { width: auto; }
+  .ft-cap { display: none; }
+  .ft-disc { width: 32px; height: 32px; box-shadow: none; }
+  .ft-disc svg { width: 18px; height: 18px; }
+  .ft-disc img { width: 24px; }
+  .ft-info { gap: 2px 10px; padding-top: 8px; }
+  .ft-maps a { font-size: 10.5px; padding: 0 7px; }
+  .ft-bottom { font-size: 10.5px; }
+}
+@media (max-width: 600px) {
+  .rows > li:has(.row-when) { padding: 5px 10px; row-gap: 0; }
+  .rows > li:has(.row-when) .row-title { font-size: 12.5px; }
+  .rows > li:has(.row-when) .row-when { font-size: 11.5px; }
+  .notice { padding: 6px 10px; }
+  .tiles a { padding: 6px 8px; }
+}

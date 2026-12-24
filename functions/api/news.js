@@ -20,7 +20,7 @@ function clean(news) {
     updated: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10),
     photoCaption: str(news.photoCaption, 80),
     campaign: news.campaign && str(news.campaign.title, 60)
-      ? { title: str(news.campaign.title, 60), desc: str(news.campaign.desc, 200) }
+      ? { title: str(news.campaign.title, 60), desc: str(news.campaign.desc, 200), until: /^\d{4}-\d{2}-\d{2}$/.test(news.campaign.until) ? news.campaign.until : "" }
       : null,
     items: news.items.slice(0, 15)
       .map((it) => ({ title: str(it.title, 60), when: str(it.when, 60), where: str(it.where, 40), note: str(it.note, 100) }))

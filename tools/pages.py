@@ -15,11 +15,11 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="엔션워십 · 경원교회 청년부">
-<meta property="og:image" content="https://kw-enssionworship.pages.dev/images/og.jpg?v=1">
+<meta property="og:image" content="https://kw-enssionworship.pages.dev/images/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kw-enssionworship.pages.dev/images/og.jpg?v=1">
+<meta name="twitter:image" content="https://kw-enssionworship.pages.dev/images/og.jpg?v=2">
 <meta name="theme-color" content="#1c2846">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -47,7 +47,7 @@ PAGES = {}
 
 PAGES["index"] = dict(page="home", title="엔션워십 | 경원교회 청년부", desc="수원 영통 · 아주대 근처 경원교회 청년부 엔션워십. 주일 오후 4시에 함께 예배해요.", body="""
 <section class="home-intro" aria-labelledby="home-title">
-  <img class="hero-bg" src="/images/hero.webp" alt="예배당을 가득 채우고 함께 예배하는 엔션워십 청년들" fetchpriority="high" width="743" height="557">
+  <img class="hero-bg" src="/images/hero.webp?v=2" alt="예배당을 가득 채우고 함께 예배하는 엔션워십 청년들" fetchpriority="high" width="966" height="725">
   <div class="container">
    <div class="intro-copy">
     <p class="intro-label">수원 영통 · 경원교회 청년부</p>
@@ -117,6 +117,7 @@ PAGES["about"] = dict(page="about", title="소개 | 엔션워십", desc="경원�
     <blockquote class="scripture"><span data-site="verse"></span><cite><span data-site="verseRef"></span> · 올해의 말씀</cite></blockquote>
     <p>엔션워십은 대학생과 직장인, 신혼부부까지 함께 모이는 청년 공동체입니다. 주일 오후 4시에 예배하고, 예배 후에는 진모임으로 한 주의 말씀과 기도제목을 나눕니다.</p>
     <p class="slogan" data-site="slogan"></p>
+    <p class="motto" lang="en" translate="no">Enssion Worship · <span data-site="motto"></span></p>
   </div>
 </section>
 
@@ -145,6 +146,7 @@ PAGES["about"] = dict(page="about", title="소개 | 엔션워십", desc="경원�
     <ul class="rows">
       <li><span class="row-title">주소</span><span class="row-meta" data-site="address"></span></li>
       <li><span class="row-title">전화</span><span class="row-meta"><a data-tel href="#"></a></span></li>
+      <li><span class="row-title">가까운 곳</span><span class="row-meta">아주대 · 아주대병원 · 삼성전자 수원캠퍼스 인근</span></li>
       <li><span class="row-title">예배 장소</span><span class="row-meta"><span data-site="place"></span> (엔션워십 · 수요큐티예배 · 금요기도회)</span></li>
       <li><span class="row-title">지도 보기</span><span class="row-meta" id="map-links"></span></li>
       <li><span class="row-title">교회 홈페이지</span><span class="row-meta" id="church-links"></span></li>
@@ -169,6 +171,12 @@ PAGES["worship"] = dict(page="worship", title="예배 | 엔션워십", desc="엔
   </div>
 </section>
 
+<section class="section" id="order">
+  <div class="container">
+    <div class="section-head"><h2>주일 예배 순서</h2></div>
+    <ol class="order" data-order></ol>
+  </div>
+</section>
 <section class="section" id="online">
   <div class="container">
     <div class="section-head"><h2>온라인 예배</h2></div>

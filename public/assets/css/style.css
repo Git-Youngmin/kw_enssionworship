@@ -76,7 +76,7 @@ a { color: var(--dusk-soft); }
 
 /* ---------- 홈 첫 화면: 사람 가득한 예배당 사진이 배경 ---------- */
 .home-intro { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: var(--dusk); padding: 20px 0 26px; }
-.hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 74%; }
 .home-intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(18,26,50,.5) 0%, rgba(18,26,50,.78) 100%); }
 .intro-label { display: inline-block; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.82); margin: 0 0 8px; }
 .intro-copy h1 { font-size: clamp(26px, 7.4vw, 54px); font-weight: 800; line-height: 1.28; letter-spacing: -.05em; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
@@ -499,3 +499,10 @@ main { display: block; }
 .section-head a { padding-block: 6px; margin-block: -6px; }
 .menu-toggle, .ft-maps a, .ft-bottom a { position: relative; }
 .menu-toggle::after, .ft-maps a::after, .ft-bottom a::after { content: ""; position: absolute; inset: -7px -2px; }
+
+/* 예배 순서 · 영어 이름 · 빈 안내 */
+.order { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; counter-reset: o; }
+.order li { counter-increment: o; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.order li::before { content: counter(o) " "; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.prose p.motto { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+.rows > li.rows-empty { display: block; color: var(--muted); }

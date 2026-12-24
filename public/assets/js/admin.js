@@ -92,6 +92,7 @@
     $("n-photo").value = news.photoCaption || "";
     $("n-ctitle").value = news.campaign?.title || "";
     $("n-cdesc").value = news.campaign?.desc || "";
+    $("n-cuntil").value = news.campaign?.until || "";
     $("items").replaceChildren(...(news.items || []).map(itemRow));
   }
   async function loadNews() {
@@ -109,7 +110,7 @@
   });
   $("save-news").addEventListener("click", async () => {
     const items = [...$("items").children].map((row) => Object.fromEntries([...row.querySelectorAll("[data-k]")].map((i) => [i.dataset.k, i.value])));
-    const news = { photoCaption: $("n-photo").value, campaign: { title: $("n-ctitle").value, desc: $("n-cdesc").value }, items };
+    const news = { photoCaption: $("n-photo").value, campaign: { title: $("n-ctitle").value, desc: $("n-cdesc").value, until: $("n-cuntil").value }, items };
     $("news-msg").textContent = "저장 중…";
     try { await api("/api/news", { news }); $("news-msg").textContent = "저장했어요. 홈과 이번 주 안내에 바로 보여요."; }
     catch (e) { $("news-msg").textContent = e.message; }
@@ -149,7 +150,7 @@
   $("parse").addEventListener("click", () => {
     const parsed = parseKakao($("paste").value);
     if (!parsed.items.length) { $("news-msg").textContent = "번호(1. 2. …)가 붙은 항목을 찾지 못했어요."; return; }
-    fill({ ...parsed, campaign: { title: $("n-ctitle").value, desc: $("n-cdesc").value } });
+    fill({ ...parsed, campaign: { title: $("n-ctitle").value, desc: $("n-cdesc").value, until: $("n-cuntil").value } });
     $("news-msg").textContent = `${parsed.items.length}개 항목을 불러왔어요. 확인 후 [저장하기]를 눌러 주세요.`;
   });
 })();

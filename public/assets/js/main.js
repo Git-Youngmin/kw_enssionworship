@@ -132,10 +132,19 @@ function renderTimes(site) {
 }
 
 /* ---------- 이번 주 안내 ---------- */
+const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
+// "12월 24일 …" 에서 날짜를 읽어 지난 일정인지 판단. 날짜를 못 읽으면 그대로 보여 줌.
+function isPast(when, updated) {
+  const m = /(\d{1,2})월\s*(\d{1,2})일/.exec(when || "");
+  const [year, month] = String(updated || "").split("-").map(Number);
+  if (!m || !year) return false;
+  const y = Number(m[1]) < month - 6 ? year + 1 : year; // 12월에 올린 1월 일정
+  return `${y}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}` < today();
+}
 function renderNews(news) {
   document.querySelectorAll("[data-news]").forEach((el) => {
     const limit = Number(el.dataset.news) || 99;
-    const items = (news.items || []).slice(0, limit);
+    const items = (news.items || []).filter((it) => !isPast(it.when, news.updated)).slice(0, limit);
     el.innerHTML = items.length
       ? items.map((it) => `
         <li>
@@ -144,10 +153,10 @@ function renderNews(news) {
           ${it.where ? `<span class="row-meta">${esc(it.where)}</span>` : ""}
           ${it.note ? `<span class="row-note">${esc(it.note)}</span>` : ""}
         </li>`).join("")
-      : '<li><span class="row-meta">이번 주 안내가 아직 없어요.</span></li>';
+      : '<li class="rows-empty">새 일정을 준비하고 있어요. <a href="https://www.kwchurch.co.kr/main/sub.html?pageCode=24" target="_blank" rel="noopener">청년부 주보 보기</a></li>';
   });
   document.querySelectorAll("[data-campaign]").forEach((el) => {
-    if (!news.campaign) { el.hidden = true; return; }
+    if (!news.campaign || (news.campaign.until && news.campaign.until < today())) { el.hidden = true; return; }
     el.hidden = false;
     el.innerHTML = `<div><strong>${esc(news.campaign.title)}</strong><p>${esc(news.campaign.desc)}</p></div>`;
   });
@@ -229,6 +238,7 @@ function bindCopy() {
     renderFooter(site);
     bindSite(site);
     renderTimes(site);
+    document.querySelectorAll("[data-order]").forEach((el) => { el.innerHTML = (site.order || []).map((o) => `<li>${esc(o)}</li>`).join(""); });
   } catch (e) { console.error(e); }
 
   const jobs = [];

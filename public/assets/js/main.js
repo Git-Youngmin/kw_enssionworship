@@ -1,4 +1,4 @@
-// 모든 페이지 공통: 메뉴 · 바닥글 · data/*.json 채우기 · 예배 카운트다운 · 블로그 글 · 이번 주 안내
+// 모든 페이지 공통: 메뉴 · 바닥글 · data/*.json 채우기 · 예배 시간표 · 블로그 글 · 이번 주 안내
 
 const NAV = [
   { href: "/", label: "홈", page: "home" },
@@ -65,6 +65,9 @@ function renderHeader(site) {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.textContent = open ? "닫기" : "메뉴";
   });
+  header.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { toggle.click(); toggle.focus(); }
+  });
 }
 
 // 푸터 아이콘 (색은 style.css 의 .ft-… 에서)
@@ -96,7 +99,7 @@ function renderFooter(site) {
       <dl class="ft-info">
         <dt>주소</dt><dd>${esc(site.address)}<span class="ft-maps">${maps}</span></dd>
         <dt>전화</dt><dd><a href="tel:${esc(site.phone)}">${esc(site.phone)}</a></dd>
-        <dt>예배</dt><dd>주일 오후 4시 · ${esc(site.place)}</dd>
+        <dt>예배</dt><dd>${esc(site.worship?.[0]?.when)} · ${esc(site.place)}</dd>
       </dl>
       <div class="ft-bottom"><span>© ${esc(site.church)} 청년부 ${esc(site.name)}</span><a href="/admin">간사님 공간</a></div>
     </div>`;
@@ -153,9 +156,12 @@ function renderNews(news) {
 
 /* ---------- 블로그 글 ---------- */
 // 네이버 사진은 다른 사이트 주소가 함께 가면 막히므로 referrerpolicy="no-referrer" 로 불러옴
+// 휴대폰 · 태블릿의 작은 사진에는 작은 파일(s2, 185px)을 씀 (원본의 1/8 용량)
+const THUMB_SIZES = "(max-width: 600px) 56px, (max-width: 1024px) 84px, (max-width: 1366px) and (pointer: coarse) 84px, 340px";
 function postCard(p) {
+  const set = /\?type=w2$/.test(p.thumb || "") ? ` srcset="${esc(p.thumb.replace(/w2$/, "s2"))} 185w, ${esc(p.thumb)} 743w" sizes="${THUMB_SIZES}"` : "";
   const img = p.thumb
-    ? `<img class="post-img" src="${esc(p.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+    ? `<img class="post-img" loading="lazy" referrerpolicy="no-referrer"${set} src="${esc(p.thumb)}" alt="">`
     : '<div class="post-img" aria-hidden="true"></div>';
   return `<a class="post" href="${esc(p.link)}" target="_blank" rel="noopener" title="${esc(p.fullTitle)}">
     ${img}

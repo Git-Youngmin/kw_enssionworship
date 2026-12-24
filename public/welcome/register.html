@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/welcome.css">
 <title>새가족 등록카드 | 엔션워십</title>
@@ -19,7 +19,7 @@
 </div>
 <main class="form-wrap">
   <form class="form-card" id="reg" novalidate autocomplete="off">
-    <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="progress-row"><div class="progress" aria-hidden="true"><span></span><span></span><span></span></div><p class="step-count" id="step-count"></p></div>
 
     <section data-step="1">
       <h1>반가워요!</h1>
@@ -27,7 +27,7 @@
       <div class="consent">
         <strong>개인정보 수집 · 이용 동의</strong>
         <dl>
-          <dt>항목</dt><dd>이름, 연락처, 생년월일, 성별, 학교/직장, 사는 동네, 기도제목</dd>
+          <dt>항목</dt><dd>이름, 연락처, 생년월일, 성별, 대학생 · 직장인 구분, 학교/직장, 사는 동네, 함께 온 분 · 초대한 분, 오게 된 계기, 신앙생활, 기도제목</dd>
           <dt>목적</dt><dd>새가족 연락 · 새가족반 안내 · 진 배정</dd>
           <dt>보관</dt><dd>청년부 활동 기간 동안 보관하고, 요청하시면 바로 지워요.</dd>
         </dl>
@@ -45,9 +45,9 @@
       </div>
       <div class="pair">
       <div class="field"><label for="f-birth">생년월일<span class="opt">선택</span></label><input id="f-birth" name="birth" inputmode="numeric" maxlength="10" placeholder="예: 2001.03.15"></div>
-      <div class="field"><span class="label">성별<span class="opt">선택</span></span><div class="choices" data-choice="gender"><button type="button">남</button><button type="button">여</button></div></div>
+      <div class="field"><span class="label" id="l-gender">성별<span class="opt">선택</span></span><div class="choices" role="group" aria-labelledby="l-gender" data-choice="gender"><button type="button">남</button><button type="button">여</button></div></div>
       </div>
-      <div class="field"><span class="label">지금은<span class="opt">선택</span></span><div class="choices" data-choice="status"><button type="button">대학생</button><button type="button">직장인</button><button type="button">기타</button></div></div>
+      <div class="field"><span class="label" id="l-status">지금은<span class="opt">선택</span></span><div class="choices" role="group" aria-labelledby="l-status" data-choice="status"><button type="button">대학생</button><button type="button">직장인</button><button type="button">기타</button></div></div>
     </section>
 
     <section data-step="3" hidden>
@@ -61,7 +61,7 @@
       <div class="field"><label for="f-inviter">함께 온 분 · 초대한 분</label><input id="f-inviter" name="inviter" maxlength="30"></div>
       <div class="field"><label for="f-visited">오게 된 계기</label><input id="f-visited" name="visitedBy" maxlength="40" placeholder="예: 친구 소개, 블로그"></div>
       </div>
-      <div class="field"><span class="label">신앙생활은</span><div class="choices" data-choice="faith"><button type="button">처음이에요</button><button type="button">예전에 다녔어요</button><button type="button">다른 교회에서 왔어요</button><button type="button">지금도 다니고 있어요</button></div></div>
+      <div class="field"><span class="label" id="l-faith">신앙생활은</span><div class="choices" role="group" aria-labelledby="l-faith" data-choice="faith"><button type="button">처음이에요</button><button type="button">예전에 다녔어요</button><button type="button">다른 교회에서 왔어요</button><button type="button">지금도 다니고 있어요</button></div></div>
       <div class="field"><label for="f-prayer">함께 기도할 제목</label><textarea id="f-prayer" name="prayer" maxlength="500"></textarea></div>
       <div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1"></label></div>
     </section>

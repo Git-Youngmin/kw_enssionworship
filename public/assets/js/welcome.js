@@ -15,7 +15,7 @@
   function go(i) {
     index = Math.max(0, Math.min(slides.length - 1, i));
     track.style.transform = `translateX(-${index * 100}%)`;
-    slides.forEach((s, j) => s.setAttribute("aria-hidden", String(j !== index)));
+    slides.forEach((s, j) => { s.inert = j !== index; });  // 안 보이는 장의 링크는 초점도 못 가게
     [...dots.children].forEach((d, j) => d.setAttribute("aria-current", String(j === index)));
     prev.disabled = index === 0;
     next.disabled = index === slides.length - 1;

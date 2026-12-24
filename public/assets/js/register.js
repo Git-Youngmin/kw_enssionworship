@@ -11,6 +11,9 @@
   const choices = {};
   let step = 0;
   let sending = false;
+  let shown = false;
+
+  const count = document.getElementById("step-count");
 
   function show(i) {
     step = i;
@@ -20,13 +23,17 @@
     go.textContent = i === 2 ? "등록하기" : "다음";
     actions.hidden = steps[i] === "done";
     errorEl.textContent = "";
-    const first = form.querySelector(`[data-step="${steps[i]}"] input:not([type=checkbox])`);
-    if (first && i > 0) first.focus({ preventScroll: true });
+    count.textContent = i < 3 ? `${i + 1} / 3` : "";
+    // 입력칸 대신 제목에 초점: 태블릿에서 키보드가 바로 올라와 화면을 가리지 않게
+    const title = form.querySelector(`[data-step="${steps[i]}"] h1`);
+    if (title && shown) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+    shown = true;
     window.scrollTo(0, 0);
   }
 
   // 버튼으로 고르는 칸 (한 번 더 누르면 해제)
   form.querySelectorAll("[data-choice]").forEach((group) => {
+    group.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
     group.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
@@ -44,11 +51,21 @@
     phone.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}`;
   });
 
+  // 생년월일: 숫자 8개만 치면 점을 넣어 줌 (숫자 키패드에는 점이 없음)
+  const birth = form.elements.birth;
+  birth.addEventListener("input", () => {
+    const d = birth.value.replace(/\D/g, "").slice(0, 8);
+    birth.value = [d.slice(0, 4), d.slice(4, 6), d.slice(6)].filter(Boolean).join(".");
+  });
+
+  const invalid = (el, msg) => { el.setAttribute("aria-invalid", "true"); el.focus(); return msg; };
+  form.addEventListener("input", (e) => { e.target.removeAttribute("aria-invalid"); errorEl.textContent = ""; });
+
   function check() {
-    if (step === 0 && !form.elements.consent.checked) return "동의해 주셔야 다음으로 넘어갈 수 있어요.";
+    if (step === 0 && !form.elements.consent.checked) return invalid(form.elements.consent, "동의해 주셔야 다음으로 넘어갈 수 있어요.");
     if (step === 1) {
-      if (!form.elements.name.value.trim()) { form.elements.name.focus(); return "이름을 적어 주세요."; }
-      if (phone.value.replace(/\D/g, "").length < 10) { phone.focus(); return "연락처를 확인해 주세요."; }
+      if (!form.elements.name.value.trim()) return invalid(form.elements.name, "이름을 적어 주세요.");
+      if (phone.value.replace(/\D/g, "").length < 10) return invalid(phone, "연락처를 숫자 10~11자리로 적어 주세요.");
     }
     return "";
   }
@@ -83,7 +100,8 @@
 
   function restart() {
     clearInterval(timer);
-    location.href = "/welcome/";
+    form.reset();
+    location.replace("/welcome/");
   }
 
   form.addEventListener("submit", async (e) => {
@@ -99,6 +117,25 @@
   });
   back.addEventListener("click", () => show(Math.max(0, step - 1)));
   document.getElementById("restart").addEventListener("click", restart);
+
+  // 쓰다가 자리를 뜨면 다음 사람이 보지 않게 비움: 3분 동안 손대지 않으면 안내 후 30초 뒤 처음 화면
+  let idle, leave;
+  const dirty = () => form.elements.consent.checked || form.elements.name.value !== "";
+  function watch() {
+    clearTimeout(idle); clearTimeout(leave);
+    idle = setTimeout(() => {
+      if (step === 3 || !dirty()) return;
+      errorEl.textContent = "30초 뒤 처음 화면으로 돌아가요. 계속 쓰시려면 화면을 눌러 주세요.";
+      leave = setTimeout(() => { form.reset(); restart(); }, 30000);
+    }, 180000);
+  }
+  ["pointerdown", "keydown", "input"].forEach((t) => document.addEventListener(t, () => {
+    if (errorEl.textContent.startsWith("30초")) errorEl.textContent = "";
+    watch();
+  }));
+  // 뒤로 가기로 돌아와도 앞사람이 쓴 내용이 남지 않게
+  window.addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+  watch();
 
   show(0);
 })();

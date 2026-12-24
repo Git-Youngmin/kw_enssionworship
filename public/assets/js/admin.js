@@ -29,6 +29,9 @@
   $("login").addEventListener("submit", (e) => { e.preventDefault(); password = $("pw").value; enter(); });
   if (password) enter();
 
+  // 공용 기기에서 로그인이 남지 않게
+  $("logout").addEventListener("click", () => { sessionStorage.removeItem("enssion-admin"); location.reload(); });
+
   /* ---------- 탭 ---------- */
   document.querySelectorAll("[data-tab]").forEach((t) => t.addEventListener("click", () => {
     document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
@@ -78,10 +81,10 @@
     const div = document.createElement("div");
     div.className = "a-item";
     div.innerHTML = `
-      <input class="wide" data-k="title" placeholder="모임 이름" value="${esc(it.title)}" maxlength="60">
-      <input data-k="when" placeholder="날짜 · 시간 (예: 12월 6일 (주일) 오후 4시)" value="${esc(it.when)}" maxlength="60">
-      <input data-k="where" placeholder="장소" value="${esc(it.where)}" maxlength="40">
-      <input class="wide" data-k="note" placeholder="덧붙임 (선택)" value="${esc(it.note)}" maxlength="100">
+      <input class="wide" data-k="title" aria-label="모임 이름" placeholder="모임 이름" value="${esc(it.title)}" maxlength="60">
+      <input data-k="when" aria-label="날짜와 시간" placeholder="날짜 · 시간 (예: 12월 6일 (주일) 오후 4시)" value="${esc(it.when)}" maxlength="60">
+      <input data-k="where" aria-label="장소" placeholder="장소" value="${esc(it.where)}" maxlength="40">
+      <input class="wide" data-k="note" aria-label="덧붙임" placeholder="덧붙임 (선택)" value="${esc(it.note)}" maxlength="100">
       <div class="tools"><button type="button" data-move="-1">위로</button><button type="button" data-move="1">아래로</button><button type="button" data-remove>삭제</button></div>`;
     return div;
   }

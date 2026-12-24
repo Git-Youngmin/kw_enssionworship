@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>간사님 공간 | 엔션워십</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -32,11 +32,12 @@
     <section class="section">
       <div class="container">
         <div class="a-tabs" role="tablist">
-          <button role="tab" aria-selected="true" data-tab="cards">새가족 등록카드 <span id="card-count"></span></button>
-          <button role="tab" aria-selected="false" data-tab="news">이번 주 안내 수정</button>
+          <button class="a-logout" type="button" id="logout">나가기</button>
+          <button role="tab" id="tab-cards" aria-controls="panel-cards" aria-selected="true" data-tab="cards">새가족 등록카드 <span id="card-count"></span></button>
+          <button role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" data-tab="news">이번 주 안내 수정</button>
         </div>
 
-        <div data-panel="cards">
+        <div data-panel="cards" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
           <div class="a-bar">
             <button class="btn btn-ghost" type="button" id="reload">새로고침</button>
             <button class="btn btn-dusk" type="button" id="csv">엑셀(CSV) 내려받기</button>
@@ -45,11 +46,11 @@
           <div id="cards"></div>
         </div>
 
-        <div data-panel="news" hidden>
+        <div data-panel="news" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
           <details class="a-card" open>
             <summary>카톡 안내글 붙여넣기로 채우기</summary>
             <p class="a-hint">토요일에 올리는 <b>[예배&amp;모임 안내]</b> 글을 그대로 붙여 넣고 [불러오기]를 누르면 아래 칸이 채워져요. 저장은 확인 후에 따로 눌러 주세요.</p>
-            <textarea id="paste" rows="8" placeholder="[예배&모임 안내]&#10;&#10;(사진)&#10;엔션워십 진모임(11.29)&#10;&#10;1. 엔션워십&#10;12월 6일(주일) PM4 @본&유"></textarea>
+            <textarea id="paste" aria-label="카톡 안내글" rows="8" placeholder="[예배&모임 안내]&#10;&#10;(사진)&#10;엔션워십 진모임(11.29)&#10;&#10;1. 엔션워십&#10;12월 6일(주일) PM4 @본&유"></textarea>
             <button class="btn btn-ghost" type="button" id="parse">불러오기</button>
           </details>
 

@@ -11,3 +11,7 @@
 /welcome/*
   X-Frame-Options: DENY
   X-Robots-Tag: noindex
+
+# 사진은 하루 동안 다시 받지 않음
+/images/*
+  Cache-Control: public, max-age=86400

@@ -1,0 +1,37 @@
+{
+  "retainDays": 90,
+  "single": {
+    "gender": { "label": "성별", "options": ["남", "여"] },
+    "status": { "label": "현재 상황", "options": ["대학생", "대학원생", "직장인", "취업 준비", "기타"] },
+    "visitedBy": { "label": "어떻게 알게 되셨나요", "options": ["친구 · 지인 소개", "블로그", "인스타그램", "유튜브", "검색 · 지도", "캠퍼스 전도", "기타"] },
+    "faith": { "label": "신앙생활은", "options": ["처음이에요", "예전에 다녔어요", "다른 교회에서 왔어요", "지금도 다니고 있어요"] },
+    "intent": { "label": "교인 등록", "options": ["등록을 희망해요", "조금 더 다녀보고 싶어요", "다른 교회도 방문할 예정이에요", "오늘은 예배만 참여할게요"] }
+  },
+  "multi": {
+    "interests": { "label": "관심 있는 모임", "options": ["성경공부 · 말씀학교", "큐티모임", "기도모임", "전도모임", "제자훈련", "진모임", "목사님과 상담"] },
+    "served": { "label": "봉사해 본 경험", "options": ["성가대", "찬양팀", "교사", "청년 임원 · 리더"] },
+    "serve": { "label": "함께하고 싶은 섬김", "options": ["찬양팀", "성가대", "미디어팀", "교사"] }
+  },
+  "text": {
+    "name": { "label": "이름", "max": 30 },
+    "phone": { "label": "연락처", "max": 20 },
+    "birth": { "label": "생년월일", "max": 10 },
+    "area": { "label": "사는 지역", "max": 40 },
+    "school": { "label": "학교/직장", "max": 40 },
+    "inviter": { "label": "소개해 주신 분", "max": 30 },
+    "church": { "label": "출석 교회", "max": 40 },
+    "prayer": { "label": "기도제목 · 전하는 말", "max": 500 }
+  },
+  "order": ["name", "phone", "birth", "gender", "area", "status", "school", "visitedBy", "inviter", "faith", "church", "intent", "interests", "served", "serve", "prayer"],
+  "staff": {
+    "minister": { "label": "담당 사역자", "list": "ministers" },
+    "helper": { "label": "담당 새가족 스텝", "list": "helpers" },
+    "group": { "label": "임시 진", "list": "groups" },
+    "leader": { "label": "진장", "max": 30 },
+    "stage": { "label": "진행 상태", "options": ["첫 방문", "후속 연락", "새가족 과정", "진 연결 완료", "보류"] },
+    "course": { "label": "새가족 과정", "options": ["미시작", "진행 중", "수료", "보류"] },
+    "lastContact": { "label": "최근 연락일", "date": true },
+    "nextContact": { "label": "다음 안내일", "date": true },
+    "memo": { "label": "메모", "max": 500 }
+  }
+}

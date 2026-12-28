@@ -11,66 +11,75 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/welcome.css">
-<title>새가족 등록카드 | 엔션워십</title>
+<meta property="og:title" content="예배 참석카드 | 엔션워십">
+<meta property="og:description" content="처음 오셨다면 편하게 작성해 주세요. 2분이면 돼요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kw-enssionworship.pages.dev/images/og.jpg?v=3">
+<title>예배 참석카드 | 엔션워십</title>
 </head>
 <body class="kiosk form-page">
 <div class="k-top">
-  <a class="k-brand" href="/welcome/">엔션워십<small>새가족 등록카드</small></a>
+  <a class="k-brand" href="/welcome/">엔션워십<small>예배 참석카드</small></a>
 </div>
 <main class="form-wrap">
   <form class="form-card" id="reg" novalidate autocomplete="off">
-    <div class="progress-row"><div class="progress" aria-hidden="true"><span></span><span></span><span></span></div><p class="step-count" id="step-count"></p></div>
+    <ol class="step-tabs" aria-label="작성 순서"><li>기본 정보</li><li>관심과 희망</li><li>동의 및 완료</li></ol>
 
     <section data-step="1">
-      <h1>반가워요!</h1>
-      <p class="help">연락을 드리고 새가족반을 안내하기 위해 몇 가지만 여쭤볼게요.</p>
-      <div class="consent">
-        <strong>개인정보 수집 · 이용 동의</strong>
-        <dl>
-          <dt>항목</dt><dd>이름, 연락처, 생년월일, 성별, 대학생 · 직장인 구분, 학교/직장, 사는 동네, 함께 온 분 · 초대한 분, 오게 된 계기, 신앙생활, 기도제목</dd>
-          <dt>목적</dt><dd>새가족 연락 · 새가족반 안내 · 진 배정</dd>
-          <dt>보관</dt><dd>새가족 안내와 진 배정을 마치면 지워요. 요청하시면 바로 지워요.</dd>
-        </dl>
-        <p style="margin:8px 0 0">동의하지 않으셔도 예배에는 똑같이 함께하실 수 있어요.</p>
+      <h1>반가워요! 소개해 주세요</h1>
+      <p class="help">이름만 꼭 적어 주세요. 나머지는 편하게 골라 주세요.</p>
+      <div class="pair">
+        <div class="field"><label for="f-name">이름<span class="req">필수</span></label><input id="f-name" name="name" maxlength="30" autocomplete="off"></div>
+        <div class="field"><label for="f-phone">연락처</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"></div>
       </div>
-      <label class="check"><input type="checkbox" name="consent"> 위 내용에 동의해요</label>
+      <div class="pair">
+        <div class="field"><label for="f-birth">생년월일</label><input id="f-birth" name="birth" inputmode="numeric" maxlength="10" placeholder="예: 2001.03.15"></div>
+        <fieldset class="field"><legend>성별</legend><div class="choices" data-single="gender"></div></fieldset>
+      </div>
+      <fieldset class="field"><legend>현재 상황</legend><div class="choices" data-single="status"></div></fieldset>
+      <div class="pair">
+        <div class="field"><label for="f-school">학교 또는 직장</label><input id="f-school" name="school" maxlength="40"></div>
+        <div class="field"><label for="f-area">사는 지역</label><input id="f-area" name="area" maxlength="40" placeholder="예: 수원 영통동"></div>
+      </div>
+      <fieldset class="field"><legend>어떻게 알게 되셨나요?</legend><div class="choices" data-single="visitedBy"></div></fieldset>
+      <div class="field"><label for="f-inviter">소개해 주신 분</label><input id="f-inviter" name="inviter" maxlength="30"></div>
     </section>
 
     <section data-step="2" hidden>
-      <h1>기본 정보</h1>
-      <p class="help">이름과 연락처만 꼭 적어 주세요.</p>
-      <div class="pair">
-      <div class="field"><label for="f-name">이름</label><input id="f-name" name="name" maxlength="30" autocomplete="off"></div>
-      <div class="field"><label for="f-phone">연락처</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"></div>
-      </div>
-      <div class="pair">
-      <div class="field"><label for="f-birth">생년월일<span class="opt">선택</span></label><input id="f-birth" name="birth" inputmode="numeric" maxlength="10" placeholder="예: 2001.03.15"></div>
-      <div class="field"><span class="label" id="l-gender">성별<span class="opt">선택</span></span><div class="choices" role="group" aria-labelledby="l-gender" data-choice="gender"><button type="button">남</button><button type="button">여</button></div></div>
-      </div>
-      <div class="field"><span class="label" id="l-status">지금은<span class="opt">선택</span></span><div class="choices" role="group" aria-labelledby="l-status" data-choice="status"><button type="button">대학생</button><button type="button">직장인</button><button type="button">기타</button></div></div>
+      <h1>어떤 만남을 기대하시나요?</h1>
+      <p class="help">모두 선택이에요. 해당하는 것을 눌러 주세요.</p>
+      <fieldset class="field"><legend>신앙생활은</legend><div class="choices" data-single="faith"></div></fieldset>
+      <div class="field"><label for="f-church">현재 출석 교회</label><input id="f-church" name="church" maxlength="40" placeholder="없으면 비워 두세요"></div>
+      <fieldset class="field"><legend>교인 등록</legend><div class="choices" data-single="intent"></div></fieldset>
+      <fieldset class="field"><legend>관심 있는 모임<span class="opt">여러 개 선택</span></legend><div class="choices" data-multi="interests"></div></fieldset>
+      <fieldset class="field"><legend>봉사해 본 경험<span class="opt">여러 개 선택</span></legend><div class="choices" data-multi="served"></div></fieldset>
+      <fieldset class="field"><legend>함께하고 싶은 섬김<span class="opt">여러 개 선택</span></legend><div class="choices" data-multi="serve"></div></fieldset>
+      <div class="field"><label for="f-prayer">기도제목이나 전하고 싶은 말</label><textarea id="f-prayer" name="prayer" maxlength="500"></textarea></div>
     </section>
 
     <section data-step="3" hidden>
-      <h1>조금 더 알려 주세요</h1>
-      <p class="help">모두 선택이에요. 편하게 적어 주세요.</p>
-      <div class="pair">
-      <div class="field"><label for="f-school">학교 또는 직장</label><input id="f-school" name="school" maxlength="40"></div>
-      <div class="field"><label for="f-area">사는 동네</label><input id="f-area" name="area" maxlength="40" placeholder="예: 영통동"></div>
+      <h1>마지막이에요</h1>
+      <p class="help">아래 내용을 확인하고 동의해 주세요.</p>
+      <div class="consent">
+        <strong>개인정보 수집 · 이용 동의</strong>
+        <dl>
+          <dt>항목</dt><dd>이름, 연락처, 생년월일, 성별, 현재 상황, 학교/직장, 사는 지역, 알게 된 경로, 소개해 주신 분, 신앙생활, 출석 교회, 교인 등록 의향, 관심 모임, 봉사 경험, 희망 섬김, 기도제목 · 전하는 말, 담당자의 안내 기록</dd>
+          <dt>목적</dt><dd>새가족 안내 · 연락 · 진 배정</dd>
+          <dt>보관</dt><dd>방문일부터 90일 뒤 자동으로 지워요. 요청하시면 바로 지워요.</dd>
+          <dt>보는 사람</dt><dd>담당 사역자와 새가족 스텝. 진장에게는 요약해서 전해요.</dd>
+        </dl>
+        <p style="margin:8px 0 0">동의하지 않으셔도 예배에는 똑같이 함께하실 수 있어요.</p>
       </div>
-      <div class="pair">
-      <div class="field"><label for="f-inviter">함께 온 분 · 초대한 분</label><input id="f-inviter" name="inviter" maxlength="30"></div>
-      <div class="field"><label for="f-visited">오게 된 계기</label><input id="f-visited" name="visitedBy" maxlength="40" placeholder="예: 친구 소개, 블로그"></div>
-      </div>
-      <div class="field"><span class="label" id="l-faith">신앙생활은</span><div class="choices" role="group" aria-labelledby="l-faith" data-choice="faith"><button type="button">처음이에요</button><button type="button">예전에 다녔어요</button><button type="button">다른 교회에서 왔어요</button><button type="button">지금도 다니고 있어요</button></div></div>
-      <div class="field"><label for="f-prayer">함께 기도할 제목</label><textarea id="f-prayer" name="prayer" maxlength="500"></textarea></div>
+      <label class="check"><input type="checkbox" name="consent"> 위 내용에 동의해요 (필수)</label>
+      <label class="check check-sub"><input type="checkbox" name="contactOk"> 적어 주신 연락처로 안내 연락을 받을게요 (선택)</label>
       <div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1"></label></div>
     </section>
 
     <section data-step="done" hidden>
       <div class="done">
         <div class="mark" aria-hidden="true">✓</div>
-        <h1 id="done-title">등록했어요</h1>
-        <p>이번 주 안에 간사님이 연락드릴게요.<br>오늘 예배도 편하게 함께해요.</p>
+        <h1 id="done-title">와 주셔서 감사해요</h1>
+        <p>새가족 스텝에게 알려 주세요.<br>오늘 예배도 편하게 함께해요.</p>
         <p id="done-timer" style="font-size:15px"></p>
         <button class="btn btn-dusk" type="button" id="restart">처음 화면으로</button>
       </div>

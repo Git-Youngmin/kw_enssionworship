@@ -63,7 +63,11 @@ a { color: var(--dusk-soft); }
 .nav a[aria-current="page"] { color: var(--dusk); border-bottom-color: var(--glow); }
 .nav .nav-cta a { color: #fff; background: var(--dusk); border-radius: 999px; padding: 8px 18px; margin-left: 8px; border-bottom: 0; font-size: 15px; }
 .nav .nav-cta a:hover { background: var(--dusk-soft); }
-@media (max-width: 860px) {
+.admin-link { order: 3; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--dusk); text-decoration: none; }
+.admin-link svg { width: 15px; height: 15px; }
+.admin-link[aria-current] { background: var(--haze); }
+@media (max-width: 1080px) {
+  .admin-link { order: 0; }
   .menu-toggle { display: block; }
   .site-header .container { min-height: 64px; }
   .logo strong { font-size: 21px; }
@@ -280,6 +284,7 @@ main { display: block; }
   .logo small { font-size: 11px; }
   .logo strong { font-size: 17px; letter-spacing: .05em; }
   .menu-toggle { padding: 6px 14px; font-size: 13px; }
+  .admin-link { padding: 5px 11px; font-size: 13px; }
   .nav a { padding: 11px 6px; font-size: 14.5px; }
   .home-intro { padding: 14px 0 16px; }
   .intro-label { font-size: 11px; margin-bottom: 3px; }
@@ -497,8 +502,8 @@ main { display: block; }
 /* ---------- 누르기 편하게: 보이는 크기는 두고 눌리는 영역만 넓힘 ---------- */
 .row-meta a, .intro-note a, .ft-info dd > a { padding-block: 6px; }
 .section-head a { padding-block: 6px; margin-block: -6px; }
-.menu-toggle, .ft-maps a, .ft-bottom a { position: relative; }
-.menu-toggle::after, .ft-maps a::after, .ft-bottom a::after { content: ""; position: absolute; inset: -7px -2px; }
+.menu-toggle, .admin-link, .ft-maps a, .ft-bottom a { position: relative; }
+.menu-toggle::after, .admin-link::after, .ft-maps a::after, .ft-bottom a::after { content: ""; position: absolute; inset: -7px -2px; }
 
 /* 예배 순서 · 영어 이름 · 빈 안내 */
 .order { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; counter-reset: o; }
@@ -514,3 +519,7 @@ main { display: block; }
 .mission-link { display: block; margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: var(--glow-soft); color: inherit; text-decoration: none; }
 .mission-link strong { display: block; font-size: 14px; }
 .mission-link span { display: block; font-size: 12px; color: var(--muted); }
+
+/* 진 소개 사진 */
+.photo { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: var(--radius); margin-bottom: 14px; }
+@media (max-width: 600px) { .photo { max-height: 220px; margin-bottom: 8px; } }

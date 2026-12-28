@@ -30,3 +30,29 @@
 .reg dt { color: var(--muted); }
 .reg dd { margin: 0; white-space: pre-wrap; }
 .reg .del { margin: 0 14px 12px; font: inherit; font-size: 13px; color: #b3261e; background: none; border: 1px solid #f1c6c3; border-radius: var(--radius-sm); padding: 6px 10px; cursor: pointer; }
+
+/* 참석카드 현황 · 담당 배정 */
+.a-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; list-style: none; margin: 0 0 10px; padding: 0; }
+.a-stats li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 4px; text-align: center; }
+.a-stats strong { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.a-stats span { display: block; font-size: 12px; color: var(--muted); }
+.a-bar input[type="search"] { flex: 1; min-width: 0; }
+.a-bar input[type="search"], .a-bar select { font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+.a-card textarea { resize: vertical; }
+.reg .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.reg .tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--haze); }
+.reg .tag.warn { background: var(--glow-soft); }
+.reg[hidden] { display: none; }
+.staff-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0 14px 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.staff-form label { display: grid; gap: 3px; font-size: 13px; font-weight: 700; min-width: 0; }
+.staff-form .wide { grid-column: 1 / -1; }
+.staff-form input, .staff-form select, .staff-form textarea { width: 100%; min-width: 0; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fafbfd; }
+.share-box { margin: 0 14px 12px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.share-box[hidden] { display: none; }
+.share-box textarea { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fafbfd; }
+.share-box .a-bar { margin: 0; }
+.check-line { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; min-height: 32px; }
+.check-line[hidden] { display: none; }
+.a-how { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; counter-reset: h; margin: 0 0 10px; padding: 0; font-size: 14px; font-weight: 700; }
+.a-how li { counter-increment: h; }
+.a-how li::before { content: counter(h) ". "; color: var(--muted); }

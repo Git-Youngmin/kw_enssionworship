@@ -4,10 +4,11 @@ const NAV = [
   { href: "/", label: "홈", page: "home" },
   { href: "/about", label: "소개", page: "about" },
   { href: "/worship", label: "예배", page: "worship" },
-  { href: "/grow", label: "양육", page: "grow" },
+  { href: "/grow", label: "신앙훈련", page: "grow" },
   { href: "/community", label: "공동체", page: "community" },
+  { href: "/jin", label: "진 소개", page: "jin" },
   { href: "/news", label: "이번 주 안내", page: "news" },
-  { href: "/welcome/register", label: "새가족 등록", page: "register", cls: "nav-cta" },
+  { href: "/welcome/", label: "새가족 등록", page: "register", cls: "nav-cta" },
 ];
 
 const currentPage = document.body.dataset.page;
@@ -54,6 +55,7 @@ function renderHeader(site) {
   header.innerHTML = `
     <div class="container">
       <a class="logo" href="/"><img class="logo-ico" src="/favicon.svg" alt="" width="36" height="36"><span class="logo-text"><small>${esc(site.church)} 청년부</small><strong>${esc(site.name)}</strong></span></a>
+      <a class="admin-link" href="/admin"${currentPage === "admin" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>담당자</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">메뉴</button>
       <ul class="nav" id="site-nav">${links}</ul>
     </div>`;
@@ -102,7 +104,7 @@ function renderFooter(site) {
         <dt>전화</dt><dd><a href="tel:${esc(site.phone)}">${esc(site.phone)}</a></dd>
         <dt>예배</dt><dd>${esc(site.worship?.[0]?.when)} · ${esc(site.place)}</dd>
       </dl>
-      <div class="ft-bottom"><span>© ${esc(site.church)} 청년부 ${esc(site.name)}</span><a href="/admin">간사님 공간</a></div>
+      <div class="ft-bottom"><span>© ${esc(site.church)} 청년부 ${esc(site.name)}</span><a href="/admin">담당자 공간</a></div>
     </div>`;
 }
 
@@ -220,7 +222,7 @@ function renderMinistries(min) {
       <li id="${esc(g.key)}"><h3>${esc(g.name)}</h3><div class="when">${esc(g.when)}</div><p>${esc(g.desc)}</p></li>`).join("");
   });
   document.querySelectorAll("[data-groups]").forEach((el) => {
-    el.innerHTML = min.community.map((g) => `
+    el.innerHTML = (min[el.dataset.groups || "community"] || []).map((g) => `
       <div class="group" id="${esc(g.key)}"><h3>${esc(g.name)}</h3><div class="when">${esc(g.when)}</div><p>${esc(g.desc)}</p></div>`).join("");
   });
 }

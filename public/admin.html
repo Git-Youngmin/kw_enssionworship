@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>간사님 공간 | 엔션워십</title>
+<title>담당자 공간 | 엔션워십</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -13,7 +13,7 @@
 <body data-page="admin">
 <header id="site-header"></header>
 <main>
-  <section class="page-head"><div class="container"><h1>간사님 공간</h1><p>이번 주 안내를 고치고, 태블릿으로 받은 새가족 등록카드를 확인해요.</p></div></section>
+  <section class="page-head"><div class="container"><h1>담당자 공간</h1><p>이번 주 안내를 고치고, 태블릿으로 받은 예배 참석카드에 담당자와 진을 정해요.</p></div></section>
 
   <section class="section" id="login-box">
     <div class="container">
@@ -33,17 +33,33 @@
       <div class="container">
         <div class="a-tabs" role="tablist">
           <button class="a-logout" type="button" id="logout">나가기</button>
-          <button role="tab" id="tab-cards" aria-controls="panel-cards" aria-selected="true" data-tab="cards">새가족 등록카드 <span id="card-count"></span></button>
+          <button role="tab" id="tab-cards" aria-controls="panel-cards" aria-selected="true" data-tab="cards">참석카드 <span id="card-count"></span></button>
           <button role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" data-tab="news">이번 주 안내 수정</button>
         </div>
 
         <div data-panel="cards" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
+          <ol class="a-how"><li>카드 열기</li><li>스텝 · 진 고르기</li><li>저장하고 요약 보내기</li></ol>
+          <ul class="a-stats" id="stats"></ul>
+          <div class="a-bar">
+            <input type="search" id="q" aria-label="검색" placeholder="이름 · 연락처 · 담당 · 진 검색">
+            <select id="f-stage" aria-label="진행 상태 거르기"><option value="">전체 상태</option></select>
+          </div>
           <div class="a-bar">
             <button class="btn btn-ghost" type="button" id="reload">새로고침</button>
+            <a class="btn btn-ghost" href="/welcome/qr">QR · 링크 보내기</a>
+            <a class="btn btn-ghost" href="/welcome/?tablet">태블릿 화면 열기</a>
             <button class="btn btn-dusk" type="button" id="csv">엑셀(CSV) 내려받기</button>
           </div>
-          <p class="a-hint">새가족 안내를 마친 카드는 삭제해 주세요.</p>
-          <p class="a-hint">방금 저장한 카드는 1분쯤 뒤에 목록에 나타날 수 있어요.</p>
+          <details class="a-card" id="lists-box">
+            <summary>고를 이름 관리 (사역자 · 새가족 스텝 · 진)</summary>
+            <p class="a-hint">한 줄에 하나씩 적고 저장하면 카드에서 골라 쓸 수 있어요.</p>
+            <label class="a-label" for="l-ministers">담당 사역자</label><textarea id="l-ministers" rows="4"></textarea>
+            <label class="a-label" for="l-helpers">새가족 스텝</label><textarea id="l-helpers" rows="4"></textarea>
+            <label class="a-label" for="l-groups">진</label><textarea id="l-groups" rows="4"></textarea>
+            <button class="btn btn-ghost" type="button" id="save-lists">이름 저장</button>
+            <p class="a-msg" id="lists-msg" role="status"></p>
+          </details>
+          <p class="a-hint">카드는 방문일부터 90일 뒤 자동으로 지워져요. 방금 쓴 카드는 1분쯤 뒤에 보일 수 있어요.</p>
           <div id="cards"></div>
         </div>
 

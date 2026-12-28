@@ -13,16 +13,16 @@ public/
 ├── community.html      공동체 (진모임 · 토또모 · 신혼목장 · 아주대 · 수련회 · 동호회 + 블로그 칩 필터)
 ├── news.html           이번 주 예배&모임 안내
 ├── welcome/index.html  ★ 태블릿 새가족 소개 (좌우로 넘기는 5장, 2분 동안 손대지 않으면 첫 장으로)
-├── welcome/register.html ★ 태블릿 새가족 등록카드 (동의 → 기본 정보 → 추가 정보 → 완료, 20초 뒤 처음으로)
-├── admin.html          간사님 공간 (비밀번호) — 등록카드 보기/CSV/삭제 · 이번 주 안내 수정(카톡 글 붙여넣기)
+├── welcome/register.html ★ 예배 참석카드 (기본 정보 → 관심과 희망 → 동의). 항목은 data/card.json
+├── admin.html          담당자 공간 (비밀번호) — 참석카드 보기/CSV/삭제 · 이번 주 안내 수정(카톡 글 붙여넣기)
 ├── 404.html
 ├── assets/css/style.css   공용 디자인 (맨 위 색 변수)
 ├── assets/css/welcome.css 태블릿 화면 전용
-├── assets/css/admin.css   간사님 공간 전용
+├── assets/css/admin.css   담당자 공간 전용
 ├── assets/js/main.js      메뉴 · 바닥글 · data 채우기 · 블로그 카드 · 안내
 ├── assets/js/welcome.js   태블릿 슬라이드
-├── assets/js/register.js  등록카드
-├── assets/js/admin.js     간사님 공간
+├── assets/js/register.js  참석카드
+├── assets/js/admin.js     담당자 공간
 └── data/
     ├── site.json       이름 · 말씀 · 예배 시간 · 헌금 계좌 · 사역자 · 주소 · SNS
     ├── ministries.json 양육 과정 · 공동체 모임 소개
@@ -33,8 +33,8 @@ functions/
 └── api/
     ├── admin.js        로그인 확인
     ├── news.js         이번 주 안내 읽기(누구나) / 저장(간사님)
-    ├── register.js     등록카드 쓰기(누구나) — 읽기는 불가
-    └── registrations.js 등록카드 목록 · 삭제(간사님)
+    ├── register.js     참석카드 쓰기(누구나) — 읽기는 불가
+    └── registrations.js 참석카드 목록 · 담당 배정 · 삭제(담당자)
 tools/
 ├── fetch_blog.mjs      네이버 블로그 RSS → blog.json
 ├── pages.py            일반 페이지 처음 만들 때 쓴 생성기 (다시 돌리면 덮어씀)
@@ -52,12 +52,12 @@ tools/
 3. Pages 프로젝트 → **설정 → 변수 및 비밀** → `ADMIN_PASSWORD`를 **비밀(Secret)** 로 추가
 4. **배포 → 최신 배포 다시 시도**
 
-KV를 연결하기 전에도 사이트는 열립니다. 이번 주 안내는 `news.json` 기본값이 보이고, 등록카드 저장만 "저장 공간이 아직 연결되지 않았어요"라고 나옵니다.
+KV를 연결하기 전에도 사이트는 열립니다. 이번 주 안내는 `news.json` 기본값이 보이고, 참석카드 저장만 "저장 공간이 아직 연결되지 않았어요"라고 나옵니다.
 
 ## 내용 고치기
 | 무엇 | 어디서 |
 |---|---|
-| 이번 주 예배&모임 안내 | 간사님 공간 → 이번 주 안내 수정 (카톡 `[예배&모임 안내]` 글을 붙여 넣으면 자동으로 칸이 채워짐) |
+| 이번 주 예배&모임 안내 | 담당자 공간 → 이번 주 안내 수정 (카톡 `[예배&모임 안내]` 글을 붙여 넣으면 자동으로 칸이 채워짐) |
 | 예배 시간 · 계좌 · 말씀 · 주소 | `public/data/site.json` |
 | 양육 · 공동체 소개 | `public/data/ministries.json` |
 | 블로그 글 | 자동 (블로그에 올리면 다음 날 새벽 반영, 바로 하려면 Actions → 블로그 글 수집 → Run workflow) |
@@ -66,19 +66,19 @@ KV를 연결하기 전에도 사이트는 열립니다. 이번 주 안내는 `ne
 
 ## 태블릿 사용법
 - 소개: `/welcome/` 를 열고 홈 화면에 추가해 두면 앱처럼 전체 화면으로 열립니다.
-- 등록카드: 소개 화면의 [등록카드 쓰기] 또는 `/welcome/register`
-- 받은 카드: `/admin` → 새가족 등록카드 (방금 저장한 카드는 1분쯤 뒤에 보일 수 있음)
+- 참석카드: 소개 화면 `/welcome/` (휴대폰: 짧은 주소 `/card`, QR `/qr` · 함께 쓰는 태블릿: `/welcome/?tablet`)
+- 받은 카드: `/admin` → 참석카드. 방문일부터 90일 뒤 자동 삭제 (방금 저장한 카드는 1분쯤 뒤에 보일 수 있음)
 
 ## 로컬에서 보기
 ```bash
 python3 -m http.server -d public 8000
 ```
-서버 코드(등록카드 · 간사님 공간)까지 확인하려면 `.dev.vars` 파일에 `ADMIN_PASSWORD=비밀번호`를 적고:
+서버 코드(참석카드 · 담당자 공간)까지 확인하려면 `.dev.vars` 파일에 `ADMIN_PASSWORD=비밀번호`를 적고:
 ```bash
 npx wrangler pages dev public --kv DATA --port 8790
 ```
 
 ## 개인정보
-- 등록카드는 KV에 한 사람당 한 개씩 저장되고, 비밀번호가 있어야 볼 수 있습니다.
-- 공개 사이트 쪽에는 등록카드를 읽는 주소가 없습니다.
-- 가끔 간사님 공간에서 CSV를 받아 두고, 정리가 끝난 카드는 지워 주세요.
+- 참석카드는 KV에 한 사람당 한 개씩 저장되고, 비밀번호가 있어야 볼 수 있습니다.
+- 공개 사이트 쪽에는 참석카드를 읽는 주소가 없습니다.
+- 가끔 담당자 공간에서 CSV를 받아 두고, 정리가 끝난 카드는 지워 주세요.

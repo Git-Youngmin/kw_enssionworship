@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c2846">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/welcome.css">
+<title>참석카드 QR | 엔션워십</title>
+</head>
+<body class="kiosk form-page">
+<div class="k-top no-print"><a class="k-brand" href="/admin">엔션워십<small>참석카드 QR</small></a></div>
+<main class="form-wrap">
+  <div class="form-card qr-card">
+    <h1>처음 오셨나요?</h1>
+    <p class="help">휴대폰 카메라로 비추면 청년부 소개와 참석카드가 열려요.</p>
+    <img src="/images/card-qr.svg" alt="예배 참석카드 작성 QR코드" width="370" height="370">
+    <p class="qr-url">kw-enssionworship.pages.dev/card</p>
+    <div class="form-actions no-print">
+      <button class="btn btn-ghost" type="button" id="print">인쇄</button>
+      <button class="btn btn-dusk" type="button" id="send">링크 보내기</button>
+    </div>
+    <p class="help no-print" id="msg" role="status"></p>
+  </div>
+</main>
+<script>
+  const url = "https://kw-enssionworship.pages.dev/card";
+  document.getElementById("print").onclick = () => window.print();
+  document.getElementById("send").onclick = async () => {
+    const msg = document.getElementById("msg");
+    if (navigator.share) { try { await navigator.share({ title: "예배 참석카드", url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(url); msg.textContent = "주소를 복사했어요. 카톡에 붙여 넣어 주세요."; }
+    catch { msg.textContent = "위 주소를 직접 보내 주세요."; }
+  };
+</script>
+</body>
+</html>

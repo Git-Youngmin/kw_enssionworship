@@ -11,62 +11,71 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/welcome.css">
+<meta property="og:title" content="처음이라 더 반가워요 | 엔션워십">
+<meta property="og:description" content="경원교회 청년부 소개를 보고 참석카드를 작성해 주세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kw-enssionworship.pages.dev/images/og.jpg?v=3">
 <title>환영합니다 | 엔션워십</title>
 </head>
-<body class="kiosk">
-<div class="k-top">
-  <a class="k-brand" href="/">엔션워십<small>경원교회 청년부</small></a>
-  <a class="btn btn-glow" href="/welcome/register">등록카드 쓰기</a>
-</div>
-
-<main class="slides" id="slides" aria-roledescription="슬라이드">
-  <section class="slide glow" aria-label="환영">
-    <h1>엔션워십에 오신 걸<br>환영해요</h1>
-    <p class="verse"><span data-site="verse"></span><cite data-site="verseRef"></cite></p>
-    <p class="sub">수원 영통 · 아주대 근처에서 대학생, 직장인, 신혼부부가 함께 예배하는 경원교회 청년부예요.</p>
-  </section>
-
-  <section class="slide" aria-label="예배">
-    <div class="split">
-      <div>
-        <h2>매주 주일<br>오후 4시</h2>
-        <p class="sub">본당에서 함께 예배하고, 유튜브로도 생중계해요. 예배 후에는 진모임으로 한 주를 나눠요.</p>
-      </div>
-      <ul class="k-list" id="k-worship"></ul>
+<body class="kiosk w-page">
+<div class="k-top"><a class="k-brand" href="/">엔션워십<small>경원교회 청년부</small></a></div>
+<main>
+  <section class="w-sec" id="intro">
+    <img src="/images/w-intro.webp" alt="본당을 가득 채우고 예배하는 청년들" fetchpriority="high">
+    <div class="w-txt">
+      <h1>처음이라<br>더 반가워요</h1>
+      <p>대학생, 직장인, 신혼부부가 함께 예배하고 삶을 나누는 <b>경원교회 청년부 엔션워십</b>이에요.</p>
+      <p class="w-theme"><small>2027년 표어</small><span data-site="theme"></span></p>
     </div>
   </section>
-
-  <section class="slide" aria-label="공동체">
-    <h2>예배 밖에서도<br>함께해요</h2>
-    <div class="photo-grid" id="k-photos"></div>
+  <section class="w-sec" id="worship">
+    <img src="/images/w-worship.webp" alt="함께 찬양하는 청년들" loading="lazy">
+    <div class="w-txt">
+      <h2>예배</h2>
+      <ul class="w-list" id="w-worship"></ul>
+    </div>
   </section>
-
-  <section class="slide" aria-label="새가족반">
-    <div class="split">
-      <div>
-        <h2>처음이면<br>새가족반부터</h2>
-        <p class="sub">3~4주 동안 교회와 청년부를 천천히 소개해 드려요. 대학생반과 직장인반이 따로 있어요.</p>
-      </div>
-      <ol class="k-steps">
-        <li><strong>등록카드 쓰기</strong><span>지금 이 태블릿에서 2분이면 돼요</span></li>
-        <li><strong>새가족반</strong><span>주일 오후 2시 30분, 3~4주 과정</span></li>
-        <li><strong>진 배정</strong><span>또래와 함께할 진모임으로 연결해 드려요</span></li>
+  <section class="w-sec" id="community">
+    <img src="/images/w-community.webp" alt="식탁에 둘러앉아 웃는 청년들" loading="lazy">
+    <div class="w-txt">
+      <h2>공동체</h2>
+      <ul class="w-list">
+        <li><strong>진모임</strong><span>예배 후 말씀과 삶을 나눠요</span></li>
+        <li><strong>소모임</strong><span>또래모임 · 독서 · 풋살로 가까워져요</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="w-sec" id="grow">
+    <img src="/images/w-grow.webp" alt="함께 모여 말씀을 배우는 청년들" loading="lazy">
+    <div class="w-txt">
+      <h2>훈련</h2>
+      <ul class="w-list">
+        <li><strong>교육</strong><span>새가족반 · 더 루트 · 말씀학교</span></li>
+        <li><strong>큐티</strong><span>매일 말씀을 묵상하고 나눠요</span></li>
+        <li><strong>기도</strong><span>금요기도회에서 함께 기도해요</span></li>
+        <li><strong>미션</strong><span>캠퍼스 전도와 단기선교</span></li>
+        <li><strong>제자</strong><span>배우고 살아내는 제자훈련</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="w-sec" id="jin">
+    <img src="/images/w-jin.webp" alt="진모임에 둘러앉은 청년들" loading="lazy">
+    <div class="w-txt">
+      <h2>진 편성 안내</h2>
+      <p>진은 청년부의 작은 모임이에요.</p>
+      <ol class="w-list w-steps">
+        <li><strong>참석카드 쓰기</strong><span>2분이면 돼요</span></li>
+        <li><strong>새가족 스텝과 만나기</strong><span>예배와 모임을 안내해 드려요</span></li>
+        <li><strong>진 연결</strong><span>상황을 살펴 잘 맞는 진으로 이어 드려요</span></li>
       </ol>
     </div>
   </section>
-
-  <section class="slide glow" aria-label="등록">
-    <h2>함께해 주셔서<br>고마워요</h2>
-    <p class="sub">등록카드를 써 주시면 간사님이 직접 연락드릴게요.</p>
-    <a class="big-cta" href="/welcome/register">등록카드 쓰기</a>
+  <section class="w-end">
+    <h2>함께해 주셔서 고마워요</h2>
+    <div class="k-qr" id="w-qr" hidden><img src="/images/card-qr.svg" alt="소개와 참석카드 QR코드" width="150" height="150"><span>내 휴대폰으로 쓰려면<br>카메라로 찍어 주세요</span></div>
   </section>
 </main>
-
-<nav class="k-nav" aria-label="슬라이드 넘기기">
-  <button class="k-arrow" id="prev" aria-label="이전">‹</button>
-  <div class="k-dots" id="dots"></div>
-  <button class="k-arrow" id="next" aria-label="다음">›</button>
-</nav>
+<div class="w-bar"><a class="big-cta" id="w-go" href="/welcome/register">예배 참석카드 쓰기</a></div>
 <script src="/assets/js/welcome.js" defer></script>
 </body>
 </html>

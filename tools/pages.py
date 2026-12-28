@@ -15,11 +15,11 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="엔션워십 · 경원교회 청년부">
-<meta property="og:image" content="https://kw-enssionworship.pages.dev/images/og.jpg?v=3">
+<meta property="og:image" content="https://kw-enssionworship.pages.dev/images/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kw-enssionworship.pages.dev/images/og.jpg?v=3">
+<meta name="twitter:image" content="https://kw-enssionworship.pages.dev/images/og.jpg?v=4">
 <meta name="theme-color" content="#1c2846">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>

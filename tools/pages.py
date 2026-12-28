@@ -223,6 +223,7 @@ PAGES["community"] = dict(page="community", title="공동체 | 엔션워십", de
 <section class="section">
   <div class="container">
     <div class="groups" data-groups></div>
+    <a class="mission-link" href="https://2027-php-kwchurch.pages.dev/" target="_blank" rel="noopener"><strong>2027 필리핀 단기선교 ↗</strong><span>2월 21일 ~ 27일 · 까비떼 · 선교 홈페이지 보기</span></a>
   </div>
 </section>
 <section class="section">

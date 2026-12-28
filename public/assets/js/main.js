@@ -76,6 +76,7 @@ const SOCIAL_ICONS = {
   instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.1" cy="6.9" r="1.25" fill="currentColor"/></svg>',
   instagram2: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 17.2s-4.6-2.9-4.6-6.1c0-1.6 1.2-2.7 2.5-2.7.9 0 1.7.5 2.1 1.2.4-.7 1.2-1.2 2.1-1.2 1.3 0 2.5 1.1 2.5 2.7 0 3.2-4.6 6.1-4.6 6.1z" fill="currentColor"/></svg>',
   blog: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="currentColor"/><path d="M8.6 7.4v9.2h3.1c2.2 0 3.6-1 3.6-2.7 0-1.1-.7-1.9-1.7-2.2.8-.4 1.3-1.1 1.3-2 0-1.5-1.2-2.3-3-2.3zm2 1.7h.9c.8 0 1.2.3 1.2.9s-.4 1-1.2 1h-.9zm0 3.4h1.1c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-1.1z" fill="#fff" fill-rule="evenodd"/></svg>',
+  mission: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>',
 };
 
 function renderFooter(site) {
@@ -132,6 +133,11 @@ function renderTimes(site) {
 }
 
 /* ---------- 이번 주 안내 ---------- */
+// 간사님 공간에서 새로 저장해도 링크가 남도록, 제목에 '필리핀'이 있으면 선교 홈페이지로 연결
+const MISSION_URL = "https://2027-php-kwchurch.pages.dev/";
+const newsTitle = (title) => /필리핀/.test(title)
+  ? `<a href="${MISSION_URL}" target="_blank" rel="noopener">${esc(title)} <span class="row-go">홈페이지 ↗</span></a>`
+  : esc(title);
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
 // "12월 24일 …" 에서 날짜를 읽어 지난 일정인지 판단. 날짜를 못 읽으면 그대로 보여 줌.
 function isPast(when, updated) {
@@ -148,7 +154,7 @@ function renderNews(news) {
     el.innerHTML = items.length
       ? items.map((it) => `
         <li>
-          <span class="row-title">${esc(it.title)}</span>
+          <span class="row-title">${newsTitle(it.title)}</span>
           <span class="row-when">${esc(it.when)}</span>
           ${it.where ? `<span class="row-meta">${esc(it.where)}</span>` : ""}
           ${it.note ? `<span class="row-note">${esc(it.note)}</span>` : ""}

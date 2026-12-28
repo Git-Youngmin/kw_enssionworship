@@ -97,6 +97,12 @@
       "name": "블로그",
       "label": "네이버 블로그",
       "href": "https://blog.naver.com/didrmswn"
+    },
+    {
+      "key": "mission",
+      "name": "선교",
+      "label": "2027 필리핀 단기선교 홈페이지",
+      "href": "https://2027-php-kwchurch.pages.dev/"
     }
   ],
   "churchLink": {

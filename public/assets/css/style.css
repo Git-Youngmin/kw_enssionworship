@@ -522,6 +522,7 @@ main { display: block; }
 
 /* 진 소개 사진 */
 .photo { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: var(--radius); margin-bottom: 14px; }
+.photo[src*="jin-table"] { object-position: 50% 20%; }
 @media (max-width: 600px) { .photo { max-height: 220px; margin-bottom: 8px; } }
 
 /* 특별행사: 큰 사진 카드 (홈에서는 작게) */

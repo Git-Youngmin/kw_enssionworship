@@ -47,7 +47,7 @@ PAGES = {}
 
 PAGES["index"] = dict(page="home", title="엔션워십 | 경원교회 청년부", desc="수원 영통 · 아주대 근처 경원교회 청년부 엔션워십. 주일 오후 4시에 함께 예배해요.", body="""
 <section class="home-intro" aria-labelledby="home-title">
-  <img class="hero-bg" src="/images/hero.webp?v=2" alt="예배당을 가득 채우고 함께 예배하는 엔션워십 청년들" fetchpriority="high" width="966" height="725">
+  <img class="hero-bg" src="/images/hero-group.webp" alt="수련회에서 다 함께 손을 흔드는 엔션워십 청년들" fetchpriority="high" width="1280" height="570">
   <div class="container">
    <div class="intro-copy">
     <p class="intro-label">수원 영통 · 경원교회 청년부</p>

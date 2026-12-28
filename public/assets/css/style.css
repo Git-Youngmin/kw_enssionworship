@@ -548,3 +548,9 @@ main { display: block; }
 .year ul li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.7; }
 .year b { flex: none; color: var(--dusk); }
 @media (min-width: 700px) { .year { background: none; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .year > li, .year > li + li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); } }
+/* 모바일 홈: 단체 사진을 가리지 않게 사진은 위, 글은 아래 */
+@media (max-width: 600px) {
+  .home-intro { padding-top: 36vw; }
+  .hero-bg { height: 41vw; object-position: 50% 100%; }
+  .home-intro::before { background: linear-gradient(180deg, transparent 27vw, var(--dusk) 41vw); }
+}

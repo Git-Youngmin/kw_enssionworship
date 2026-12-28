@@ -17,4 +17,8 @@
     document.getElementById("w-worship").innerHTML = site.worship
       .map((w) => `<li><strong>${esc(w.name)}</strong><span>${esc(w.when)}</span>${w.note ? `<small>${esc(w.note)}</small>` : ""}</li>`).join("");
   });
+  fetch("/data/ministries.json").then((r) => r.json()).then((min) => {
+    document.getElementById("w-events").innerHTML = min.events
+      .map((v) => `<li><strong>${esc(v.name)}</strong><span>${esc(v.when)}</span></li>`).join("");
+  });
 })();

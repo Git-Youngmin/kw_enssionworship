@@ -95,7 +95,7 @@ fieldset.field { border: 0; margin: 0 0 11px; padding: 0; min-width: 0; }
 .w-list li { padding: 13px 0; border-top: 1px solid rgba(255,255,255,.18); display: grid; gap: 2px; }
 .w-list strong { font-size: clamp(21px, 2.4vw, 28px); font-weight: 800; }
 .w-list span { font-size: clamp(17px, 1.8vw, 21px); color: rgba(255,255,255,.82); }
-#w-worship span { color: var(--glow); font-weight: 700; }
+:is(#w-worship, #w-events) span { color: var(--glow); font-weight: 700; }
 .w-steps { counter-reset: s; }
 .w-steps li { counter-increment: s; grid-template-columns: 44px 1fr; align-items: center; }
 .w-steps li::before { content: counter(s); grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; background: var(--glow); color: var(--dusk); font-weight: 800; display: grid; place-items: center; }

@@ -15,6 +15,6 @@
   fetch("/data/site.json").then((r) => r.json()).then((site) => {
     document.querySelectorAll("[data-site]").forEach((el) => { el.textContent = site[el.dataset.site] ?? ""; });
     document.getElementById("w-worship").innerHTML = site.worship
-      .map((w) => `<li><strong>${esc(w.name)}</strong><span>${esc(w.when)}</span></li>`).join("");
+      .map((w) => `<li><strong>${esc(w.name)}</strong><span>${esc(w.when)}</span>${w.note ? `<small>${esc(w.note)}</small>` : ""}</li>`).join("");
   });
 })();

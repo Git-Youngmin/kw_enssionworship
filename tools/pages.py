@@ -90,6 +90,13 @@ PAGES["index"] = dict(page="home", title="엔션워십 | 경원교회 청년부"
 
 <section class="section">
   <div class="container">
+    <div class="section-head"><h2>특별행사</h2><a href="/events">자세히 보기</a></div>
+    <div class="events is-mini" data-events></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
     <div class="welcome-band">
       <div>
         <h2>처음 오셨나요?</h2>
@@ -238,6 +245,21 @@ PAGES["community"] = dict(page="community", title="공동체 | 엔션워십", de
     <div class="section-head"><h2>공동체 이야기</h2><a href="https://blog.naver.com/didrmswn" target="_blank" rel="noopener">블로그</a></div>
     <div class="filters" data-post-filter="community-posts"></div>
     <div class="posts" id="community-posts" data-posts data-limit="12"></div>
+  </div>
+</section>
+""")
+
+PAGES["events"] = dict(page="events", title="특별행사 | 엔션워십", desc="엔션투게더, 진소풍, 수련회, 또래모임. 엔션워십의 특별한 자리.", body=head("특별행사", "예배 밖에서 함께 웃고 쉬는 자리예요. 처음 온 분도 편하게 오세요.") + """
+<section class="section">
+  <div class="container">
+    <div class="events" data-events></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>2027년 일정</h2><a href="/news">이번 주 안내</a></div>
+    <ol class="year" data-year></ol>
+    <p class="lead">일정은 바뀔 수 있어요. 시간과 장소는 이번 주 안내에서 알려 드려요.</p>
   </div>
 </section>
 """)

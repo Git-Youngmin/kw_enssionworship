@@ -7,6 +7,7 @@ const NAV = [
   { href: "/grow", label: "신앙훈련", page: "grow" },
   { href: "/community", label: "공동체", page: "community" },
   { href: "/jin", label: "진 소개", page: "jin" },
+  { href: "/events", label: "특별행사", page: "events" },
   { href: "/news", label: "이번 주 안내", page: "news" },
   { href: "/welcome/", label: "새가족 등록", page: "register", cls: "nav-cta" },
 ];
@@ -129,7 +130,7 @@ function renderTimes(site) {
         <h3>${esc(w.name)}</h3>
         <div class="when">${esc(w.when)}</div>
         <div class="where">${esc(w.where)}</div>
-        ${full ? `<p>${esc(w.desc)}</p>` : ""}
+        ${full ? `<p>${esc(w.desc)}</p>` : w.note ? `<div class="where">${esc(w.note)}</div>` : ""}
       </div>`).join("");
   });
 }
@@ -221,6 +222,15 @@ function renderMinistries(min) {
     el.innerHTML = min.grow.map((g) => `
       <li id="${esc(g.key)}"><h3>${esc(g.name)}</h3><div class="when">${esc(g.when)}</div><p>${esc(g.desc)}</p></li>`).join("");
   });
+  document.querySelectorAll("[data-events]").forEach((el) => {
+    el.innerHTML = (min.events || []).map((v) => `
+      <article class="event" id="${esc(v.key)}"><img src="/images/${esc(v.image)}.webp" alt="${esc(v.alt)}" width="1280" height="960" loading="lazy">
+        <div><h3>${esc(v.name)}</h3><div class="when">${esc(v.when)}</div><p>${esc(v.desc)}</p>${v.dates ? `<ul>${v.dates.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}</div></article>`).join("");
+  });
+  document.querySelectorAll("[data-year]").forEach((el) => {
+    el.innerHTML = (min.year || []).map((y) => `
+      <li><h3>${esc(y.month)}</h3><ul>${y.items.map((i) => `<li><span>${esc(i.title)}</span><b>${esc(i.when)}</b></li>`).join("")}</ul></li>`).join("");
+  });
   document.querySelectorAll("[data-groups]").forEach((el) => {
     el.innerHTML = (min[el.dataset.groups || "community"] || []).map((g) => `
       <div class="group" id="${esc(g.key)}"><h3>${esc(g.name)}</h3><div class="when">${esc(g.when)}</div><p>${esc(g.desc)}</p></div>`).join("");
@@ -252,6 +262,6 @@ function bindCopy() {
   const jobs = [];
   if (document.querySelector("[data-news],[data-campaign]")) jobs.push(loadNews().then(renderNews));
   if (document.querySelector("[data-posts]")) jobs.push(loadJson("blog").then(renderPosts));
-  if (document.querySelector("[data-steps],[data-groups]")) jobs.push(loadJson("ministries").then(renderMinistries));
+  if (document.querySelector("[data-steps],[data-groups],[data-events],[data-year]")) jobs.push(loadJson("ministries").then(renderMinistries));
   (await Promise.allSettled(jobs)).forEach((r) => r.status === "rejected" && console.error(r.reason));
 })();

@@ -145,14 +145,6 @@
   ],
   "events": [
     {
-      "key": "together",
-      "name": "엔션투게더",
-      "when": "매주 주일 오후 3시 20분 ~ 50분",
-      "desc": "예배 전에 1층에 모여 따뜻한 차를 나누며 이야기해요.",
-      "image": "ev-together",
-      "alt": "테이블마다 둘러앉아 이야기 나누는 청년들"
-    },
-    {
       "key": "philippines",
       "name": "필리핀 선교",
       "when": "2월",

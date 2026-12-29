@@ -94,8 +94,7 @@ fieldset.field { border: 0; margin: 0 0 11px; padding: 0; min-width: 0; }
 .w-list { list-style: none; margin: 0; padding: 0; }
 .w-list li { padding: 13px 0; border-top: 1px solid rgba(255,255,255,.18); display: grid; gap: 2px; }
 .w-list strong { font-size: clamp(21px, 2.4vw, 28px); font-weight: 800; }
-.w-list span { font-size: clamp(17px, 1.8vw, 21px); color: rgba(255,255,255,.82); }
-.w-list:is(#w-worship, #w-events, .w-gold) span { color: var(--glow); font-weight: 700; }
+.w-list span { font-size: clamp(17px, 1.8vw, 21px); color: var(--glow); font-weight: 700; }
 .w-steps { counter-reset: s; }
 .w-steps li { counter-increment: s; grid-template-columns: 44px 1fr; align-items: center; }
 .w-steps li::before { content: counter(s); grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; background: var(--glow); color: var(--dusk); font-weight: 800; display: grid; place-items: center; }
@@ -110,7 +109,7 @@ fieldset.field { border: 0; margin: 0 0 11px; padding: 0; min-width: 0; }
   .w-sec:nth-child(even) img { order: 2; }
   .w-txt { padding: 40px clamp(32px, 5vw, 72px); }
 }
-.w-list small { font-size: clamp(15px, 1.6vw, 18px); color: rgba(255,255,255,.82); }
+.w-list small { font-size: clamp(15px, 1.6vw, 18px); color: var(--glow); }
 /* 첫 단체 사진은 옆이 잘리지 않게 넓게 */
 #intro img { height: auto; aspect-ratio: 16 / 9; }
 @media (min-width: 900px) { #intro { display: block; min-height: 0; } #intro img { width: 100%; height: 50svh; min-height: 0; max-height: none; object-position: 50% 70%; } #intro .w-txt { text-align: center; padding: 28px 40px 40px; } }

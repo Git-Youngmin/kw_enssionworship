@@ -90,7 +90,7 @@ PAGES["index"] = dict(page="home", title="엔션워십 | 경원교회 청년부"
 
 <section class="section">
   <div class="container">
-    <div class="section-head"><h2>특별행사</h2><a href="/events">자세히 보기</a></div>
+    <div class="section-head"><h2>특별사역</h2><a href="/events">자세히 보기</a></div>
     <div class="events is-mini" data-events></div>
   </div>
 </section>
@@ -249,7 +249,7 @@ PAGES["community"] = dict(page="community", title="공동체 | 엔션워십", de
 </section>
 """)
 
-PAGES["events"] = dict(page="events", title="특별행사 | 엔션워십", desc="엔션투게더, 진소풍, 수련회, 또래모임. 엔션워십의 특별한 자리.", body=head("특별행사", "예배 밖에서 함께 웃고 쉬는 자리예요. 처음 온 분도 편하게 오세요.") + """
+PAGES["events"] = dict(page="events", title="특별사역 | 엔션워십", desc="엔션투게더, 필리핀 선교, 수련회, 진소풍, 또래모임. 엔션워십의 특별한 자리.", body=head("특별사역", "예배 밖에서 함께 웃고 쉬고 섬기는 자리예요. 처음 온 분도 편하게 오세요.") + """
 <section class="section">
   <div class="container">
     <div class="events" data-events></div>

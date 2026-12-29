@@ -9,7 +9,7 @@ public/
 ├── index.html          홈: 예배당 사진 배경 · 바로가기 타일 · 이번 주 안내 · 예배 시간 · 블로그 최신 글
 ├── about.html          소개 (말씀 · 진/셀 구조 · 섬기는 사람들 · 오시는 길)
 ├── worship.html        예배 (시간표 · 온라인 예배 · 헌금 계좌 복사 · 예배스케치)
-├── events.html         특별행사 (내용은 data/ministries.json 의 events)
+├── events.html         특별사역 (내용은 data/ministries.json 의 events)
 ├── grow.html           양육 (새가족반 → 더 퀘스천 → 바이블 비기너 → 말씀학교 → 로고스랩)
 ├── community.html      공동체 (진모임 · 토또모 · 신혼목장 · 아주대 · 수련회 · 동호회 + 블로그 칩 필터)
 ├── news.html           이번 주 예배&모임 안내

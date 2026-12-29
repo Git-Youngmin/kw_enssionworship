@@ -525,7 +525,7 @@ main { display: block; }
 .photo[src*="jin-table"] { object-position: 50% 20%; }
 @media (max-width: 600px) { .photo { max-height: 220px; margin-bottom: 8px; } }
 
-/* 특별행사: 큰 사진 카드 (홈에서는 작게) */
+/* 특별사역: 큰 사진 카드 (홈에서는 작게) */
 .events { display: grid; gap: 14px; }
 .event { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .event img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -538,7 +538,7 @@ main { display: block; }
 .is-mini h3 { font-size: 14px; }
 .is-mini .when { font-size: 12px; }
 .is-mini p { display: none; }
-@media (min-width: 700px) { .events { grid-template-columns: 1fr 1fr; } .events.is-mini { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 700px) { .events { grid-template-columns: 1fr 1fr; } .events.is-mini { grid-template-columns: repeat(5, 1fr); } }
 .event ul { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; }
 .is-mini .event ul { display: none; }
 .year { list-style: none; margin: 0 0 10px; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
@@ -555,3 +555,6 @@ main { display: block; }
   .hero-bg { height: 41vw; object-position: 50% 100%; }
   .home-intro::before { background: linear-gradient(180deg, transparent 27vw, var(--dusk) 41vw); }
 }
+/* 행사가 홀수라 첫 카드를 넓게 */
+@media (max-width: 699px) { .is-mini .event:first-child { grid-column: 1 / -1; } .is-mini .event:first-child img { aspect-ratio: 2 / 1; } }
+@media (min-width: 700px) { .events:not(.is-mini) .event:first-child { grid-column: 1 / -1; } .events:not(.is-mini) .event:first-child img { aspect-ratio: 5 / 2; object-position: 50% 40%; } }

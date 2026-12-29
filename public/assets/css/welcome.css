@@ -95,7 +95,7 @@ fieldset.field { border: 0; margin: 0 0 11px; padding: 0; min-width: 0; }
 .w-list li { padding: 13px 0; border-top: 1px solid rgba(255,255,255,.18); display: grid; gap: 2px; }
 .w-list strong { font-size: clamp(21px, 2.4vw, 28px); font-weight: 800; }
 .w-list span { font-size: clamp(17px, 1.8vw, 21px); color: rgba(255,255,255,.82); }
-:is(#w-worship, #w-events) span { color: var(--glow); font-weight: 700; }
+.w-list:is(#w-worship, #w-events, .w-gold) span { color: var(--glow); font-weight: 700; }
 .w-steps { counter-reset: s; }
 .w-steps li { counter-increment: s; grid-template-columns: 44px 1fr; align-items: center; }
 .w-steps li::before { content: counter(s); grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; background: var(--glow); color: var(--dusk); font-weight: 800; display: grid; place-items: center; }
@@ -114,10 +114,6 @@ fieldset.field { border: 0; margin: 0 0 11px; padding: 0; min-width: 0; }
 /* 첫 단체 사진은 옆이 잘리지 않게 넓게 */
 #intro img { height: auto; aspect-ratio: 16 / 9; }
 @media (min-width: 900px) { #intro { display: block; min-height: 0; } #intro img { width: 100%; height: 50svh; min-height: 0; max-height: none; object-position: 50% 70%; } #intro .w-txt { text-align: center; padding: 28px 40px 40px; } }
-#events img { height: auto; aspect-ratio: 16 / 9; object-position: 50% 80%; }
-@media (min-width: 900px) {
-  #events { display: block; min-height: 0; }
-  #events img { width: 100%; height: 62svh; min-height: 0; max-height: none; }
-  #events .w-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px; }
-  #events .w-list li { align-content: start; }
-}
+/* 여러 장을 모은 정사각형 사진은 잘리지 않게 통째로 */
+.w-sec img[src*="/c-"] { height: auto; aspect-ratio: 1; }
+@media (min-width: 900px) { .w-sec img[src*="/c-"] { min-height: 0; max-height: none; } }

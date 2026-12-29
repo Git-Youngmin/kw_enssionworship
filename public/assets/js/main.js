@@ -7,7 +7,7 @@ const NAV = [
   { href: "/grow", label: "신앙훈련", page: "grow" },
   { href: "/community", label: "공동체", page: "community" },
   { href: "/jin", label: "진 소개", page: "jin" },
-  { href: "/events", label: "특별행사", page: "events" },
+  { href: "/events", label: "특별사역", page: "events" },
   { href: "/news", label: "이번 주 안내", page: "news" },
   { href: "/welcome/", label: "새가족 등록", page: "register", cls: "nav-cta" },
 ];

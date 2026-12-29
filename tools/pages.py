@@ -267,7 +267,7 @@ PAGES["events"] = dict(page="events", title="특별사역 | 엔션워십", desc=
 PAGES["jin"] = dict(page="jin", title="진 소개 | 엔션워십", desc="예배의 은혜를 삶으로 이어가는 청년부 소그룹, 진.", body=head("당신을 기억하는 작은 공동체, 진", "진은 예배의 은혜를 삶으로 이어가며 서로를 알아가고 기도하는 청년부 소그룹이에요.") + """
 <section class="section">
   <div class="container">
-    <img class="photo" src="/images/jin-table.webp" alt="긴 테이블에 둘러앉아 웃으며 이야기하는 청년들" width="960" height="720">
+    <img class="photo" src="/images/c-jin.webp" alt="식탁과 테이블에 둘러앉아 함께 웃는 진모임 청년들" width="1400" height="1400">
     <div class="section-head"><h2>진에서는 무엇을 하나요?</h2></div>
     <ul class="rows">
       <li><span class="row-title">주일 예배 후</span><span class="row-meta">말씀과 삶을 나눠요.</span></li>
